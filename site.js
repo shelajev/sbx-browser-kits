@@ -55,10 +55,12 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 }
 
 function syncWorkflow() {
+  const linked = rows.find(row => '#' + row.dataset.row === location.hash);
   const selected = rows.find(row => row.querySelector('input').checked);
-  selectWorkflow(selected?.dataset.row);
+  selectWorkflow((linked || selected)?.dataset.row);
 }
 syncWorkflow();
+window.addEventListener('hashchange', syncWorkflow);
 window.addEventListener('pageshow', syncWorkflow);
 filters.hidden = false;
 document.documentElement.classList.add('js');
