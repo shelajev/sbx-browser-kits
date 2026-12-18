@@ -159,9 +159,9 @@ header{border-bottom:1px solid var(--line)}
  .key-art img{width:min(75%,23rem);margin:auto}
 }
 .stack{isolation:isolate} #glass{transform:translateY(var(--shift,0px));rotate:var(--tilt,0deg)}
-.pitch h1{font-size:clamp(3.35rem,6.12vw,6.1rem)}
+.pitch h1{font-size:clamp(3rem,5.94vw,5.6rem)}
 .pitch .action{gap:1.5rem;font-size:.95rem;background:none;color:var(--accent);border-bottom:1px solid;padding:0 0 .45rem;border-radius:0}
-.pitch p{font-size:clamp(1.25rem,2vw,2rem);line-height:1.3;letter-spacing:-.04em;max-width:22ch}
+.pitch p{font-size:clamp(1.25rem,2vw,2rem);line-height:1.3;letter-spacing:-.04em;max-width:none}
 .cutaway{background:#e2e4de;color:#131615;padding:clamp(4rem,8vw,9rem) 0}
 .cutaway h2{letter-spacing:-.07em}
 .profiles,.layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
@@ -171,7 +171,7 @@ header{border-bottom:1px solid var(--line)}
 .layers{padding-block:clamp(3rem,7vw,7rem);border-top:1px solid var(--line);align-items:start}
 .layers h2{font-size:clamp(2.4rem,4.6vw,5rem)}
 @media(max-width:850px){
- .pitch h1{font-size:clamp(2.8rem,12.5vw,6rem)}
+ .pitch h1{font-size:clamp(2.4rem,12vw,6rem)}
  .profiles,.layers{grid-template-columns:1fr;gap:2.5rem}
 }
 .profiles img{
