@@ -11,9 +11,16 @@ for (const [id,app] of Object.entries(apps)) {
   icon.src = 'assets/' + id + '.svg';
   icon.alt = '';
   button.append(icon,app.title);
-  button.onclick = () => {selected = id; update();};
+  button.onclick = () => {selectApp(id); update();};
   byId('choices').append(button);
   choices.set(id,button);
+}
+function selectApp(id) {
+  if (selected !== id && id === 'devto') {
+    requestedMode = 'manual';
+    requestedLogin = 'github';
+  }
+  selected = id;
 }
 let current, copyTimer;
 function update() {
@@ -30,7 +37,11 @@ function update() {
   mode.value = current.manual ? 'manual' : 'shared';
   login.disabled = !app.email;
   login.options[0].textContent = app.email || 'Email';
-  login.value = current.google ? 'google' : 'email';
+  if (app.github && login.options.length === 2) login.add(new Option('GitHub','github'));
+  if (!app.github && login.options.length > 2) login.remove(2);
+  login.value = current.google ? 'google' : current.github ? 'github' : 'email';
+  byId('github-source').hidden = !current.github;
+  byId('dev-login').hidden = selected !== 'devto';
   byId('app-name').textContent = app.title;
   byId('app-task').textContent = app.task;
   byId('permission').textContent = current.permission;
@@ -47,7 +58,7 @@ function update() {
 function filter() {
   const matches = searchApps(query.value);
   for (const [id,b] of choices) b.hidden = !matches.includes(id);
-  if (!matches.includes(selected)) selected=matches[0];
+  if (!matches.includes(selected)) selectApp(matches[0]);
   byId('matches').textContent = matches.length + (matches.length===1 ? ' kit' : ' kits');
   byId('reset').hidden = !query.value;
   byId('empty').hidden = !!matches.length;
