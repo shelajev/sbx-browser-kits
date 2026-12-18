@@ -165,8 +165,3 @@ table img{margin-right:7px}
 .actions a{font-size:13px;padding-inline:9px}
 tbody tr{grid-template-columns:auto 1fr;gap:9px}
 }
-
-.diagram{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
-.diagram summary{cursor:pointer;font-weight:600;color:var(--blue)}
-.diagram figure{max-width:620px;margin:12px auto}
-.diagram figcaption{margin-top:0;justify-content:center}
