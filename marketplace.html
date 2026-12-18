@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marketplace · SBX Browser Kits</title>
+<title>Marketplace · sbx Browser Kits</title>
 <meta name="description" content="Choose an app, agent and browser access in Docker Sandboxes.">
 <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="site.css">
 <script defer src="kits.js"></script><script defer src="app.js"></script></head>
 <body class="guide">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">SBX Browser Kits</a>
+<header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
 <nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a></nav></header>
 <main id="main">
 <div id="catalog"><section class="market wrap" aria-labelledby="market-title">
   <div class="topline"><h2 id="market-title">Find a kit</h2><a href="#setup">What you’ll need ↓</a></div>
-  <p class="requirements">Use <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> with Display and an account for the agent you choose. These examples target macOS with SBX 0.56.</p>
+  <p class="requirements">Use <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> with Display and an account for the agent you choose. These examples target macOS with sbx 0.56.</p>
   <div class="app-search" role="search">
     <label for="query">Search the marketplace</label>
     <div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -40,7 +40,7 @@
         <div><span>Terminal</span><button id="copy">Copy command</button></div>
         <pre><code id="command"></code></pre>
       </div>
-      <p class="hint">Paste this command into your terminal from an empty folder. SBX shares that folder with the sandbox. Your agent starts in the terminal and <code>--display</code> opens Chromium on your desktop.</p>
+      <p class="hint">Paste this command into your terminal from an empty folder. sbx shares that folder with the sandbox. Your agent starts in the terminal and <code>--display</code> opens Chromium on your desktop.</p>
       <p id="selection" class="sr" role="status"></p>
       <h3>In the Chromium window</h3>
       <p>Open <strong id="open-app"></strong> in sandbox Chromium and sign in yourself. <span id="next"></span></p>
@@ -51,9 +51,9 @@
   </div>
   <details id="setup"><summary>Before you run a kit</summary>
     <p>Install the <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes CLI</a> and check that <code>sbx run --help</code> lists <code>--display</code>. <a href="security.html#display">Missing the flag?</a></p>
-    <p>SBX installs the agent in the sandbox. You’ll need access to the agent and the app you choose. Sign in to the agent in the terminal if prompted. Type your app password only in the sandbox browser. <a href="security.html#clipboard">Pasting into Chromium</a></p>
+    <p>sbx installs the agent in the sandbox. You’ll need access to the agent and the app you choose. Sign in to the agent in the terminal if prompted. Type your app password only in the sandbox browser. <a href="security.html#clipboard">Pasting into Chromium</a></p>
     <p>These are community kits published under <a href="https://hub.docker.com/u/olegselajev241">olegselajev241</a>. Review the app and browser kit sources before you run them. The versions follow each app’s setup.</p>
-    <p>Choose your agent and browser tools when you create the sandbox. If you reuse an existing name, SBX can reopen the old sandbox. Use a fresh name after changing a kit or its settings.</p>
+    <p>Choose your agent and browser tools when you create the sandbox. If you reuse an existing name, sbx can reopen the old sandbox. Use a fresh name after changing a kit or its settings.</p>
   </details>
 </section>
 <noscript><section class="wrap fallback"><h2>Kit marketplace</h2><p>These examples use Codex. Run from an empty folder with Docker Sandboxes and Display enabled. The first two apps share tabs with your agent. LinkedIn stays manual.</p><details><summary>Sessionize · Classic Login</summary><pre><code>sbx run <b>codex</b> --name sessionize-review --display \
@@ -72,4 +72,4 @@
   --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.2 \
   --kit docker.io/olegselajev241/<b>sbx-linkedin</b>:0.1.0 \
   --kit-arg <b>automation=off</b></code></pre></details></section></noscript></div>
-</main><footer class="wrap"><a href="index.html">SBX Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Sandbox access</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Sandbox access</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

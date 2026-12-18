@@ -191,3 +191,5 @@ header{border-bottom:1px solid var(--line)}
 .agents a:is(:hover,:focus-visible){border-color:var(--accent);background:#222622}
 .layers small{color:var(--accent)}
 @media(max-width:480px){.agents{grid-template-columns:1fr}}
+
+.pitch small{text-transform:none}

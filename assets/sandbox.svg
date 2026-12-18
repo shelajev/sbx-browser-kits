@@ -20,7 +20,7 @@
  <path d="m620 65 3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>
  <path d="M663 68h6a4 4 0 1 1 8 0h5v6a4 4 0 1 1 0 8h-19z"/></g>
  <text x="191" y="80" font-size="17">studio.youtube.com</text>
- <circle cx="777" cy="67" r="2"/><circle cx="777" cy="74" r="2"/><circle cx="777" cy="81" r="2"/><rect x="696" y="58" width="64" height="32" rx="16" fill="#d2fc4c"/><text x="728" y="80" text-anchor="middle" fill="#142102" font-weight="bold">SBX</text></g>
+ <circle cx="777" cy="67" r="2"/><circle cx="777" cy="74" r="2"/><circle cx="777" cy="81" r="2"/><rect x="696" y="58" width="64" height="32" rx="16" fill="#d2fc4c"/><text x="728" y="80" text-anchor="middle" fill="#142102" font-weight="bold">sbx</text></g>
  <g transform="translate(0 103)" fill="#17191d">
  <path d="M0 0H800M0 58H800" stroke="#d9dde1"/>
  <path d="M24 21h22m-22 8h22m-22 8h22" stroke="#333" stroke-width="2"/>
