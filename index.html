@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBX Browser Kits</title>
+<meta name="description" content="Explore the kits, compare sign-in options and copy a command for your first sandbox.">
+<link rel="canonical" href="https://shelajev.github.io/sbx-browser-kits/">
+<meta property="og:url" content="https://shelajev.github.io/sbx-browser-kits/"><meta property="og:type" content="website">
+<meta property="og:title" content="SBX Browser Kits"><meta property="og:description" content="Sign in to Sessionize or YouTube Studio in a separate Chromium window. Codex can work in the same tabs while your everyday browser stays separate.">
+<meta property="og:image" content="https://shelajev.github.io/sbx-browser-kits/assets/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Codex, Chromium, optional Google Sign-in and a choice of Sessionize or YouTube Studio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head>
+<body id="top"><svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7M12 19h9"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4Z"/><path d="M8 9h8m-8 4h5"/></symbol></defs></svg>
+<header><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="32" alt="">SBX Browser Kits</a><nav><a href="#catalog">Kit catalog</a><a href="#workflows">Try a workflow</a><a href="https://docs.docker.com/sandboxes/">Docker docs <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a><a href="https://github.com/shelajev/sbx-browser-kits">GitHub <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap split">
+<div class="intro">
+<h1>Give your agent<br> a <span>browser</span><br> of its own.</h1>
+<p>Sign in to Sessionize or YouTube Studio in a separate Chromium window. Codex can work in the same tabs while your everyday browser stays separate.</p>
+<div class="actions"><a class="primary" href="#catalog">Browse kits <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#down"/></svg></a><a class="secondary" href="#workflows"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#terminal"/></svg> Try a workflow</a></div>
+</div>
+<figure><picture><source media="(max-width: 590px)" srcset="assets/kits-small.svg"><img width="600" height="440" src="assets/kits.svg" alt="How the kits fit together. Codex, Chromium with DevTools MCP, Google when needed, then Sessionize or YouTube Studio."></picture>
+<figcaption><a download="sbx-browser-kits.png" href="assets/kits.png"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#download"/></svg> Download diagram</a></figcaption>
+</figure>
+</div></div>
+<section class="wrap catalog" id="catalog">
+<div class="head"><h2>Kit catalog</h2>
+<div class="filters" role="group" aria-label="Filter by browser, sign-in provider or application." hidden><button data-filter="all" aria-pressed="true">All kits</button><button data-filter="Browser" aria-pressed="false">Browser</button><button data-filter="Sign-in provider" aria-pressed="false">Sign-in provider</button><button data-filter="Application" aria-pressed="false">Applications</button></div></div>
+<p class="lead"><a href="https://docs.docker.com/sandboxes/">Docker Sandboxes (SBX)</a> runs your agent in an isolated microVM. A kit adds software, instructions or network access to that sandbox.</p>
+<div class="cards"><article class="card" data-kind="Browser">
+ <div class="cardtop"><img src="assets/chromium.svg" width="32" height="32" alt=""><span class="version">2.2.1</span></div>
+ <div class="category">Browser</div><h3>Chromium Display</h3>
+ <p>You and Codex share a Chromium profile inside SBX. The Chrome DevTools MCP server lets Codex read and interact with your tabs.</p>
+ <div class="links"><a href="https://hub.docker.com/r/olegselajev241/sbx-chromium-display">Docker Hub <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Source <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a></div>
+</article><article class="card" data-kind="Sign-in provider">
+ <div class="cardtop"><img src="assets/google.svg" width="32" height="32" alt=""><span class="version">0.2.2</span></div>
+ <div class="category">Sign-in provider</div><h3>Google Sign-in</h3>
+ <p>Lets the sandbox reach Google Accounts. You choose the account and complete sign-in yourself. Required for YouTube Studio and optional for Sessionize.</p>
+ <div class="links"><a href="https://hub.docker.com/r/olegselajev241/sbx-google-signin">Docker Hub <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a><a href="https://github.com/shelajev/youtube-studio-sbx-kit/tree/main/google-signin">Source <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a></div>
+</article><article class="card" data-kind="Application">
+ <div class="cardtop"><img src="assets/sessionize.svg" width="32" height="32" alt=""><span class="version">0.1.3</span></div>
+ <div class="category">Application</div><h3>Sessionize</h3>
+ <p>Adds access to Sessionize and instructions for reviewing talks. Group saved sessions by topic or turn a workshop into a shorter proposal.</p>
+ <div class="links"><a href="https://hub.docker.com/r/olegselajev241/sbx-sessionize">Docker Hub <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a><a href="https://github.com/shelajev/sessionize-sbx-kit">Source <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a></div>
+</article><article class="card" data-kind="Application">
+ <div class="cardtop"><img src="assets/studio.svg" width="32" height="32" alt=""><span class="version">0.2.2</span></div>
+ <div class="category">Application</div><h3>YouTube Studio</h3>
+ <p>Adds access to YouTube Studio and instructions for reviewing channel analytics. Compare your videos by views, watch time and click-through rate.</p>
+ <div class="links"><a href="https://hub.docker.com/r/olegselajev241/sbx-youtube-studio">Docker Hub <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a><a href="https://github.com/shelajev/youtube-studio-sbx-kit">Source <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a></div>
+</article></div>
+</section>
+<section class="workflow" id="workflows"><div class="wrap">
+<h2>Try a workflow</h2><p class="lead">Select a row to see its commands and a prompt for Codex. The first example uses Sessionize&#x27;s Classic Login and needs no Google kit.</p>
+<div class="table"><table aria-label="How the kits fit together"><thead><tr><th>Application</th><th>Sign in with</th><th>Agent</th><th>Browser</th><th>Provider kit</th></tr></thead><tbody><tr data-row="talks-email"><th scope="row"><label><input type="radio" name="workflow" value="talks-email" checked aria-label="Sessionize · Email and password"><img src="assets/sessionize.svg" width="32" height="32" alt="">Sessionize</label></th>
+ <td>Email and password</td><td><img src="assets/agent.svg" width="32" height="32" alt="">Codex</td><td><img src="assets/chromium.svg" width="32" height="32" alt="">Chromium + MCP</td><td><span class="none">None</span></td></tr><tr data-row="talks-google"><th scope="row"><label><input type="radio" name="workflow" value="talks-google"  aria-label="Sessionize · Google"><img src="assets/sessionize.svg" width="32" height="32" alt="">Sessionize</label></th>
+ <td>Google</td><td><img src="assets/agent.svg" width="32" height="32" alt="">Codex</td><td><img src="assets/chromium.svg" width="32" height="32" alt="">Chromium + MCP</td><td><img src="assets/google.svg" width="32" height="32" alt="">Google Sign-in</td></tr><tr data-row="studio-google"><th scope="row"><label><input type="radio" name="workflow" value="studio-google"  aria-label="YouTube Studio · Google"><img src="assets/studio.svg" width="32" height="32" alt="">YouTube Studio</label></th>
+ <td>Google</td><td><img src="assets/agent.svg" width="32" height="32" alt="">Codex</td><td><img src="assets/chromium.svg" width="32" height="32" alt="">Chromium + MCP</td><td><img src="assets/google.svg" width="32" height="32" alt="">Google Sign-in</td></tr></tbody></table></div>
+<p class="instructions">You&#x27;ll need Docker Sandboxes with Display support and access to Codex. Run these commands in a terminal to create a fresh sandbox and start Codex. The <code>--skills off</code> flag leaves your shared skills out of this sandbox so you can try the kits on their own. Chromium opens on your desktop. To return to an existing sandbox, run just the last line.</p>
+<div id="results" aria-live="polite"><section class="result" id="talks-email" aria-label="Sessionize · Email and password">
+ <h3 class="selected">Sessionize · Email and password</h3>
+ <div class="terminal">
+ <div class="bar"><span><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#terminal"/></svg>Terminal <b>/</b> talks-email</span><button type="button" class="copy" data-copy="cmd-talks-email"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#copy"/></svg><span>Copy commands</span></button></div>
+ <pre><code id="cmd-talks-email"><em>sbx</em> create codex --name talks-email --display --skills off \
+  <i>--kit</i> docker.io/olegselajev241/sbx-chromium-display:2.2.1 \
+  <i>--kit</i> docker.io/olegselajev241/sbx-sessionize:0.1.3
+
+<em>sbx</em> run --name talks-email</code></pre>
+ </div>
+ <p class="login">Open sessionize.com/login in the sandbox browser and choose Classic Login. After you sign in, paste this prompt into Codex.</p>
+ <div class="prompt"><div class="bar"><span><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#chat"/></svg>Ask Codex</span><button type="button" class="copy" data-copy="prompt-talks-email"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#copy"/></svg><span>Copy prompt</span></button></div><p id="prompt-talks-email">Count my saved talks, separating those on my profile, those off it and archived talks. Group them by topic, suggest tags and flag duplicate titles. Leave Sessionize unchanged.</p></div>
+ </section><section class="result" id="talks-google" aria-label="Sessionize · Google">
+ <h3 class="selected">Sessionize · Google</h3>
+ <div class="terminal">
+ <div class="bar"><span><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#terminal"/></svg>Terminal <b>/</b> talks-google</span><button type="button" class="copy" data-copy="cmd-talks-google"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#copy"/></svg><span>Copy commands</span></button></div>
+ <pre><code id="cmd-talks-google"><em>sbx</em> create codex --name talks-google --display --skills off \
+  <i>--kit</i> docker.io/olegselajev241/sbx-chromium-display:2.2.1 \
+  <i>--kit</i> docker.io/olegselajev241/sbx-google-signin:0.2.2 \
+  <i>--kit</i> docker.io/olegselajev241/sbx-sessionize:0.1.3
+
+<em>sbx</em> run --name talks-google</code></pre>
+ </div>
+ <p class="login">Open sessionize.com/login in the sandbox browser and choose Google. After you sign in, paste this prompt into Codex.</p>
+ <div class="prompt"><div class="bar"><span><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#chat"/></svg>Ask Codex</span><button type="button" class="copy" data-copy="prompt-talks-google"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#copy"/></svg><span>Copy prompt</span></button></div><p id="prompt-talks-google">Count my saved talks, separating those on my profile, those off it and archived talks. Group them by topic, suggest tags and flag duplicate titles. Leave Sessionize unchanged.</p></div>
+ </section><section class="result" id="studio-google" aria-label="YouTube Studio · Google">
+ <h3 class="selected">YouTube Studio · Google</h3>
+ <div class="terminal">
+ <div class="bar"><span><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#terminal"/></svg>Terminal <b>/</b> studio-google</span><button type="button" class="copy" data-copy="cmd-studio-google"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#copy"/></svg><span>Copy commands</span></button></div>
+ <pre><code id="cmd-studio-google"><em>sbx</em> create codex --name studio-google --display --skills off \
+  <i>--kit</i> docker.io/olegselajev241/sbx-chromium-display:2.2.1 \
+  <i>--kit</i> docker.io/olegselajev241/sbx-google-signin:0.2.2 \
+  <i>--kit</i> docker.io/olegselajev241/sbx-youtube-studio:0.2.2
+
+<em>sbx</em> run --name studio-google</code></pre>
+ </div>
+ <p class="login">Open studio.youtube.com in the sandbox browser, sign in with Google and select your channel. After you sign in, paste this prompt into Codex.</p>
+ <div class="prompt"><div class="bar"><span><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#chat"/></svg>Ask Codex</span><button type="button" class="copy" data-copy="prompt-studio-google"><svg aria-hidden="true" class="icon" width="17" height="17"><use href="#copy"/></svg><span>Copy prompt</span></button></div><p id="prompt-studio-google">Which five published videos got the most views in the last 90 days? Include the dates, views, watch time and click-through rate. Flag missing data. Leave the channel unchanged.</p></div>
+ </section></div>
+<p class="notice">Keep passwords and verification codes out of chat. The agent can use your signed-in permissions and its model provider may receive page content.</p>
+</div></section>
+</main><footer><div class="wrap"><span>Built by <a href="https://github.com/shelajev">Oleg Šelajev</a></span><nav><a href="https://github.com/shelajev/sbx-browser-kits">GitHub <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a><a href="https://docs.docker.com/sandboxes/">Docker Sandboxes docs <svg aria-hidden="true" class="icon" width="17" height="17"><use href="#out"/></svg></a></nav></div></footer>
+</body></html>
