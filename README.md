@@ -2,7 +2,9 @@
 
 Give Codex a Chromium browser inside Docker Sandboxes (SBX). You sign in yourself and Codex can work in the same tabs. Your everyday browser profile stays separate.
 
-Use the Sessionize kit to review your saved talks or the YouTube Studio kit to compare video performance. YouTube Studio requires the Google Sign-in kit. For Sessionize, add it only if you sign in with Google.
+Each application kit adds network access to the site and instructions for Codex. Use Sessionize to review your saved talks or YouTube Studio to compare video performance.
+
+The Google Sign-in kit lets the sandbox reach Google Accounts. You need it for YouTube Studio. For Sessionize, add it only if you sign in with Google.
 
 [Explore the kits and copy a command for your sandbox](https://shelajev.github.io/sbx-browser-kits/)
 
