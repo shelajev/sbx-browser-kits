@@ -17,21 +17,6 @@ addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
 reduce.addEventListener('change',schedule);
 paint();
-const rail = document.querySelector('.rail');
-if (rail) {
-  const notes = [
-    'An app kit teaches your agent how to work on a site and adds network rules for the pages it needs.',
-    'Sign in yourself. Add the Google sign-in kit when the app needs access to Google Accounts.',
-    'The Chromium kit opens a window on your desktop. Choose whether your agent gets browser tools.',
-    'Use the same kits with Codex, Claude Code, Cursor Agent or OpenCode. Switch agents in a fresh sandbox.'
-  ];
-  for (const button of rail.querySelectorAll('button')) button.onclick=()=>{
-    for(const other of rail.querySelectorAll('button')) other.setAttribute('aria-pressed',String(other===button));
-    byId('part-info').textContent=notes[Number(button.dataset.part)];
-
-  };
-}
-
 // Older shared links used the homepage catalog before it became a separate page.
 function routeCatalog() {
   if (location.hash === '#catalog' && !document.getElementById('catalog')) {

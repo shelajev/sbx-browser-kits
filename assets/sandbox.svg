@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="486" viewBox="0 0 800 486" font-family="Arial, Helvetica, sans-serif" font-size="16">
+ <title>Illustration of Chromium with one Studio tab in the sandbox</title>
+ <defs>
+ <linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#0da8be" stop-opacity=".24"/><stop offset="1" stop-color="#0da8be" stop-opacity=".015"/></linearGradient>
+ <path id="x" d="M-4-4 4 4M4-4-4 4" stroke="#f2f6f7" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ <g id="yt"><rect width="25" height="18" rx="5" fill="#ff0033"/><path d="M10 5 17 9 10 13Z" fill="#fff"/></g>
+ <path id="curve" d="M34 443 61 433 88 435 115 423 142 430 169 426 196 415 223 420 250 416 277 408 304 412 331 389 358 402 385 396 412 405 439 361 466 381 493 388 520 398 547 370 574 385 601 356 628 366 655 337 682 350 709 344 736 351 766 325"/>
+ </defs>
+ <rect width="800" height="486" fill="#fff"/>
+ <g fill="#f2f6f7"><rect width="800" height="49" fill="#182022"/>
+ <circle cx="21" cy="24" r="7" fill="#fd5e56"/><circle cx="43" cy="24" r="7" fill="#ffbd30"/><circle cx="65" cy="24" r="7" fill="#29c840"/><g transform="translate(86 0)">
+ <path d="M-10 48Q0 48 0 38V19Q0 6 13 6H157Q170 6 170 19V38Q170 48 180 48Z" fill="#303739"/>
+ <use href="#yt" x="12" y="18"/><text x="46" y="33">Studio</text><use href="#x" x="149" y="27"/>
+ <path d="M191 25h16m-8-8v16" stroke="#f2f6f7" stroke-width="2"/></g>
+ <rect y="47" width="800" height="56" fill="#303739"/>
+ <rect x="145" y="55" width="498" height="38" rx="19" fill="#1c2325"/>
+ <g stroke="#f2f6f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M19 74h17m-10-7-7 7 7 7M62 74h17m-7-7 7 7-7 7M130 73a9 9 0 1 0-3 8m3-15v7h-7"/>
+ <path d="M159 70h15M159 78h15"/><circle cx="164" cy="70" r="2" fill="#303739"/><circle cx="170" cy="78" r="2" fill="#303739"/>
+ <path d="m620 65 3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/>
+ <path d="M663 68h6a4 4 0 1 1 8 0h5v6a4 4 0 1 1 0 8h-19z"/></g>
+ <text x="191" y="80" font-size="17">studio.youtube.com</text>
+ <circle cx="777" cy="67" r="2"/><circle cx="777" cy="74" r="2"/><circle cx="777" cy="81" r="2"/><rect x="696" y="58" width="64" height="32" rx="16" fill="#d2fc4c"/><text x="728" y="80" text-anchor="middle" fill="#142102" font-weight="bold">SBX</text></g>
+ <g transform="translate(0 103)" fill="#17191d">
+ <path d="M0 0H800M0 58H800" stroke="#d9dde1"/>
+ <path d="M24 21h22m-22 8h22m-22 8h22" stroke="#333" stroke-width="2"/>
+ <use href="#yt" transform="translate(68 16) scale(1.45)"/><text x="111" y="38" font-weight="bold" font-size="25" letter-spacing="-1">Studio</text>
+ <rect x="263" y="10" width="310" height="38" rx="19" fill="#f3f4f6"/>
+ <path d="m292 34 6 6" stroke="#666" stroke-width="2"/><circle cx="287" cy="28" r="7" fill="none" stroke="#666" stroke-width="2"/>
+ <text x="312" y="35" fill="#686c70">Search your channel</text><circle cx="757" cy="29" r="17" fill="#10424c"/><path d="M746 35l8-12 5 8 4-5 6 9z" fill="#c6f5f6"/>
+ <text x="28" y="109" font-weight="bold" font-size="30" letter-spacing="-1">Channel analytics</text>
+ <text x="644" y="106" font-size="17">Last 28 days</text><path d="M751 98h10l-5 6z"/>
+ <text x="30" y="158" font-weight="bold" font-size="18">Overview</text><text x="146" y="158" fill="#686c70" font-size="18">Content</text><text x="250" y="158" fill="#686c70" font-size="18">Audience</text>
+ <path d="M30 174H770" stroke="#ddd"/><path d="M30 173h82" stroke="#181818" stroke-width="4"/></g>
+ <path d="M34 338H766M34 395H766M34 452H766" stroke="#e6eaed"/>
+ <path d="M34 443 61 433 88 435 115 423 142 430 169 426 196 415 223 420 250 416 277 408 304 412 331 389 358 402 385 396 412 405 439 361 466 381 493 388 520 398 547 370 574 385 601 356 628 366 655 337 682 350 709 344 736 351 766 325V452H34Z" fill="url(#wash)"/>
+ <use href="#curve" stroke="#098da5" stroke-width="4" fill="none" stroke-linejoin="round"/>
+ </svg>

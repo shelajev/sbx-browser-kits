@@ -2,6 +2,8 @@
 const byId = id => document.getElementById(id);
 const query = byId('query'), login = byId('login'), mode = byId('mode'), agent = byId('agent');
 let selected = 'sessionize', requestedMode = 'shared', requestedLogin = 'email';
+const preferredAgent = new URLSearchParams(location.search).get('agent');
+if (Object.hasOwn(agents, preferredAgent)) agent.value = preferredAgent;
 const choices = new Map();
 for (const [id,app] of Object.entries(apps)) {
   const button = document.createElement('button');
