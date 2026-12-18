@@ -41,6 +41,7 @@ function update() {
   if (!app.github && login.options.length > 2) login.remove(2);
   login.value = current.google ? 'google' : current.github ? 'github' : 'email';
   byId('github-source').hidden = !current.github;
+  byId('google-source').hidden = !current.google;
   byId('dev-login').hidden = selected !== 'devto';
   byId('app-name').textContent = app.title;
   byId('app-task').textContent = app.task;

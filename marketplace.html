@@ -38,6 +38,18 @@
       <p hidden id="agy">The <a href="https://hub.docker.com/r/sbx/antigravity">Antigravity kit</a> lets the agent run tools without asking for approval.</p>
     </div>
     <div class="output">
+      <details id="setup"><summary>Before you run a kit</summary>
+        <p>Install the <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes CLI</a> and check that <code>sbx run --help</code> lists <code>--display</code>. <a href="security.html#display">Missing the flag?</a></p>
+        <p>sbx installs the agent in the sandbox. You’ll need access to the agent and the app you choose. Sign in to the agent in the terminal if prompted. Type your app password only in the sandbox browser. <a href="security.html#clipboard">Pasting into Chromium</a></p>
+        <p>These are community kits published under <a href="https://hub.docker.com/u/olegselajev241">olegselajev241</a>. Review the app and browser kit sources before you run them.</p>
+        <p>Choose your agent and browser tools when you create the sandbox. If you reuse an existing name, sbx can reopen the old sandbox. Use a fresh name after changing a kit or its settings.</p>
+        <p>
+          <a id="source">App kit source ↗</a>
+          <a hidden id="github-source" href="https://github.com/shelajev/github-signin-sbx-kit">GitHub sign-in kit ↗</a>
+          <a hidden id="google-source" href="https://github.com/shelajev/youtube-studio-sbx-kit/tree/main/google-signin">Google sign-in kit ↗</a>
+          <a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a>
+        </p>
+      </details>
       <div class="terminal">
         <div><span>Terminal</span><button id="copy">Copy command</button></div>
         <pre><code id="command"></code></pre>
@@ -54,16 +66,8 @@
       <p>Open <strong id="open-app"></strong> in sandbox Chromium and sign in yourself. <span id="next"></span></p>
       <blockquote id="prompt"></blockquote>
       <p>To reopen this sandbox with the same settings, run <code id="resume"></code>.</p>
-      <a id="source">App kit source ↗</a>
-      <a hidden id="github-source" href="https://github.com/shelajev/github-signin-sbx-kit">GitHub sign-in kit ↗</a>
     </div>
   </div>
-  <details id="setup"><summary>Before you run a kit</summary>
-    <p>Install the <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes CLI</a> and check that <code>sbx run --help</code> lists <code>--display</code>. <a href="security.html#display">Missing the flag?</a></p>
-    <p>sbx installs the agent in the sandbox. You’ll need access to the agent and the app you choose. Sign in to the agent in the terminal if prompted. Type your app password only in the sandbox browser. <a href="security.html#clipboard">Pasting into Chromium</a></p>
-    <p>These are community kits published under <a href="https://hub.docker.com/u/olegselajev241">olegselajev241</a>. Review the app and browser kit sources before you run them. The versions follow each app’s setup.</p>
-    <p>Choose your agent and browser tools when you create the sandbox. If you reuse an existing name, sbx can reopen the old sandbox. Use a fresh name after changing a kit or its settings.</p>
-  </details>
 </section>
 <noscript><section class="wrap fallback"><h2>Kit marketplace</h2><p>These examples use Codex. Run from an empty folder with Docker Sandboxes and Display enabled. The first two apps share tabs with your agent. LinkedIn and DEV use manual browsing in these examples.</p><details><summary>Sessionize · Classic Login</summary><pre><code>sbx run <b>codex</b> --name sessionize-review --display \
   --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
