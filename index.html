@@ -1,192 +1,66 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SBX Browser Kits for Codex and Docker Sandboxes</title>
-<meta name="description" content="Start Chromium and Codex in a Docker Sandbox for Sessionize, YouTube Studio or LinkedIn. Choose how you sign in and copy the launch commands.">
-<link rel="canonical" href="https://shelajev.github.io/sbx-browser-kits/">
-<link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
-</head>
-<body class="horse">
-<a class="skip" href="#catalog">Skip to kits</a>
-<header>
-  <a class="brand" href="./index.html"><span class="cartridge" aria-hidden="true"></span>SBX Browser Kits</a>
-  <nav aria-label="Main"><a href="#catalog">Kits</a><a href="#assembly">How it works</a><a href="security.html">Security</a><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a></nav>
-</header>
-<main>
-  <section class="hero" aria-labelledby="title">
-    <h1 id="title">A browser<br>with <em>blinders.</em></h1>
-    <img id="instrument" src="assets/blinkers.webp" width="1360" height="1360" fetchpriority="high" alt="Blue racehorse wearing orange blinkers">
-    <div class="intro">
-      <p>Give your AI agent a browser for one app. One <code>sbx run</code> command starts both in a Docker Sandbox, separate from your everyday tabs and logins.</p>
-      <form role="search" hidden>
-        <input type="search" aria-label="Search kits by app or task" placeholder="Search apps or tasks" autocomplete="off">
-        <button>Find a kit</button>
-      </form>
-      <noscript><a href="#catalog">Browse all kits</a></noscript>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My agent needs one app · SBX Browser Kits</title>
+<meta name="description" content="Choose the agent, browser access and app in one Docker Sandboxes command.">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="site.css">
+<script defer src="story.js"></script></head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">SBX Browser Kits</a>
+<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a></nav></header>
+<main id="main">
+<section class="machine wrap">
+  <div class="pitch">
+    <small>SBX Browser Kits</small>
+    <h1>My agent needs<br><em>one app.</em></h1>
+    <p>My browser is signed in to half my life.</p>
+    <a class="action" href="#story">Where do you draw the line? <span>↓</span></a>
+  </div>
+  <div class="stack" id="assembly">
+    <img id="glass" src="assets/orbit.webp" width="1520" height="1520" alt="Four translucent layers of a single browser window, suspended apart." data-depth="56" fetchpriority="high">
+  </div>
+</section>
+<section class="cutaway" id="story">
+  <div class="wrap">
+    <small>Two windows on the same desktop</small>
+    <h2>Which one would<br>you share?</h2>
+    <div class="profiles">
+      <div>
+        <div class="tabs"><span>Inbox</span><span>Payroll</span><span>Photos</span><span>Studio</span></div>
+        <h3>Your everyday browser</h3>
+        <p>Over the years you’ve told dozens of sites to remember you. Open a new tab and there you are, already signed in.</p>
+      </div>
+      <div>
+        <div class="tabs"><span>Studio</span></div>
+        <h3>A browser for the job</h3>
+        <p>With Docker Sandboxes (SBX), your agent and Chromium run together in a sandbox. The browser has its own profile. You sign in to the app you need, and your everyday logins stay separate.</p>
+      </div>
     </div>
-  </section>
-  <section id="catalog" aria-labelledby="market" tabindex="-1">
-    <div class="heading">
-      <h2 id="market">Kit marketplace</h2>
-      <div class="results"><span role="status" id="count">3 kits</span><button hidden class="link" id="clear">Clear search</button><a href="#setup">Check prerequisites</a></div>
+  </div>
+</section>
+<section class="key wrap">
+  <div class="key-art"><img data-depth="-52" loading="lazy" src="assets/switch.webp" width="1520" height="1520" alt="A translucent return key with a luminous green arrow."></div>
+  <div>
+    <small>Working together</small>
+    <h2>You still have<br>the mouse.</h2>
+    <p>Sometimes it’s easier to show your agent what you mean. Open the page, sign in yourself and say, “Take it from here.” You can see what your agent does in the same window and pick up where it leaves off.</p>
+    <p>In a shared session, the agent can act with your account permissions. If you want to handle every click, leave browser tools off when you start. You still get a separate profile and an agent you can ask for advice in the terminal.</p>
+  </div>
+</section>
+<section class="layers wrap">
+  <div><small>Inside the sandbox</small><h2>Keep what works.<br>Swap the rest.</h2></div>
+  <div>
+    <p>If you switch agents, why rebuild your browser setup? The Chromium kit opens the window. An app kit adds instructions and network rules for the site. Reuse both kits with another agent in a fresh sandbox. You’ll sign in again.</p>
+    <div class="rail" role="group" aria-label="Explore the layers">
+      <button aria-pressed="false" data-part="0">01 &nbsp; App</button>
+      <button aria-pressed="false" data-part="1">02 &nbsp; Sign-in</button>
+      <button aria-pressed="false" data-part="2">03 &nbsp; Browser</button>
+      <button aria-pressed="true" data-part="3">04 &nbsp; Agent</button>
     </div>
-    <p class="lead">Choose an app to build your <code>sbx run</code> command. You’ll need the Docker Sandboxes CLI (<code>sbx</code>) with <a href="security.html#display">Display</a> and a Codex login. Run from an empty folder, which SBX shares. Chromium opens on your desktop and Codex starts in your terminal.</p>
-    <div id="picker" hidden role="group" aria-label="Choose an app"></div>
-    <p id="task" hidden></p>
-    <dl id="parts" aria-live="polite" hidden>
-      <div><dt>Agent</dt><dd>Codex</dd></div>
-      <div><dt>Browser</dt><dd>Chromium</dd></div>
-      <div><dt>Sign-in</dt><dd id="provider">Email</dd></div>
-      <div><dt>Application</dt><dd id="application">Sessionize</dd></div>
-      <div><dt>Browsing</dt><dd id="mode">Agent</dd></div>
-    </dl>
-    <p hidden id="empty">No matching kits. Try an app name or search for talks, views or messages.</p>
-    <details name="kit" id="sessionize" data-keywords="speaker cfp conferences submissions profile proposals conference abstract bio classic login email password google">
-      <summary><img src="assets/sessionize.svg" alt="" width="44" height="44"><strong>Sessionize</strong><span>Review saved talks and adapt a proposal.</span></summary>
-      <div class="recipe">
-        <div>
-          <fieldset>
-            <legend>How do you sign in to Sessionize?</legend>
-            <input id="classic" type="radio" name="sessionize" checked><label for="classic">Classic Login</label>
-            <input id="session-google" type="radio" name="sessionize"><label for="session-google">Google</label>
-            <div class="first">
-              <p>Choose Classic Login in the Sessionize window.</p>
-              <pre><code>sbx run <b>codex</b> --name sessionize-review --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.1 \
-  --kit docker.io/olegselajev241/<b>sbx-sessionize</b>:0.1.3</code></pre>
-            </div>
-            <div class="second">
-              <p>This adds the Google Sign-in kit for Google Accounts.</p>
-              <pre><code>sbx run <b>codex</b> --name sessionize-review --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.1 \
-  --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.1 \
-  --kit docker.io/olegselajev241/<b>sbx-sessionize</b>:0.1.3</code></pre>
-            </div>
-          </fieldset>
-          <p>To reopen the sandbox, run <code>sbx run --name sessionize-review</code>.</p>
-          <div class="sources"><a href="https://github.com/shelajev/sessionize-sbx-kit">Sessionize source</a><a href="https://hub.docker.com/r/olegselajev241/sbx-sessionize">Docker Hub</a></div>
-        </div>
-        <div>
-          <h3>Check your speaker profile</h3>
-          <p>In the sandbox Chromium window, open <b>sessionize.com/login</b> and sign in. Once you see the speaker dashboard, try this prompt in Codex.</p>
-          <blockquote>Count my saved talks. Which ones appear on my profile, which are hidden and which are archived? Flag duplicate titles. Leave Sessionize unchanged.</blockquote>
-          <p>To shorten a talk, give Codex the title and the call for speakers. Review the draft in chat and submit it yourself.</p>
-        </div>
-      </div>
-    </details>
-    <details name="kit" id="studio" data-keywords="google you tube views channel analytics watch hours performance click through rate">
-      <summary><img src="assets/studio.svg" alt="" width="44" height="44"><strong>YouTube Studio</strong><span>Find your five most viewed videos in the last 90 days.</span></summary>
-      <div class="recipe">
-        <div>
-          <h3>Sign in with Google</h3>
-          <p>Studio requires the Google Sign-in kit. Use an account with access to your channel.</p>
-          <pre><code>sbx run <b>codex</b> --name studio-review --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.1 \
-  --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.2 \
-  --kit docker.io/olegselajev241/<b>sbx-youtube-studio</b>:0.2.2</code></pre>
-          <p>To return, run <code>sbx run --name studio-review</code>.</p>
-          <div class="sources"><a href="https://github.com/shelajev/youtube-studio-sbx-kit">Studio source</a><a href="https://hub.docker.com/r/olegselajev241/sbx-youtube-studio">Docker Hub</a></div>
-        </div>
-        <div>
-          <h3>Compare video performance</h3>
-          <p>Open <b>studio.youtube.com</b> in sandbox Chromium. After you sign in and select your channel, paste this prompt into Codex.</p>
-          <blockquote>Which five published videos got the most views in the last 90 days? Include the exact dates, views, watch hours and click-through rate. Flag missing values. Use only Studio and leave the channel unchanged.</blockquote>
-          <p>Check the dates and one row against Studio Analytics.</p>
-        </div>
-      </div>
-    </details>
-    <details name="kit" id="linkedin" data-keywords="manual linked in networking followup email password google introductions messages contacts notes">
-      <summary>
-        <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="5" fill="#0a66c2"/><circle fill="white" cx="12" cy="13" r="3"/><path fill="white" d="M9 18h6v17H9zm10 0h5v2q2-3 6-3 6 0 6 8v10h-6V25q0-6-5-2v12h-6z"/></svg>
-        <strong>LinkedIn</strong><span>Draft follow-ups from notes. You browse and send.</span>
-      </summary>
-      <div class="recipe">
-        <div>
-          <fieldset>
-            <legend>How do you sign in to LinkedIn?</legend>
-            <input type="radio" id="email" name="linkedin" checked><label for="email">Email and password</label>
-            <input type="radio" id="linkedin-google" name="linkedin"><label for="linkedin-google">Google</label>
-            <div class="first">
-              <p>Use this for a LinkedIn password, even with a Gmail address. The sandbox name is <code>linkedin-email</code>.</p>
-              <pre><code>sbx run <b>codex</b> --name linkedin-email --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.4 \
-  --kit docker.io/olegselajev241/<b>sbx-linkedin</b>:0.1.0 \
-  --kit-arg <b>automation=off</b></code></pre>
-            </div>
-            <div class="second">
-              <p>Use this for Continue with Google. The configuration adds Google Sign-in to <code>linkedin-google</code>.</p>
-              <pre><code>sbx run <b>codex</b> --name linkedin-google --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.4 \
-  --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.2 \
-  --kit docker.io/olegselajev241/<b>sbx-linkedin</b>:0.1.0 \
-  --kit-arg <b>automation=off</b></code></pre>
-            </div>
-          </fieldset>
-          <p>To return, run <code>sbx run --name linkedin-email</code> or <code>sbx run --name linkedin-google</code>.</p>
-          <div class="sources"><a href="https://github.com/shelajev/linkedin-sbx-kit">LinkedIn kit source</a><a href="https://www.linkedin.com/help/linkedin/answer/a1341543">LinkedIn automation rules</a></div>
-        </div>
-        <div>
-          <h3>Browse LinkedIn yourself</h3>
-          <p>Both configurations set <code>automation=off</code>. Open <b>linkedin.com/login</b> in sandbox Chromium. Give Codex your own notes in the terminal, or try this example without signing in.</p>
-          <blockquote>I promised to introduce Alex to Sam on Friday. I sent Jo the slides. Pat still needs the recording. Draft a message for each open item and leave it in chat.</blockquote>
-          <p>Review and send each message yourself.</p>
-        </div>
-      </div>
-    </details>
-    <aside id="setup">
-      <h3>Before you run a kit</h3>
-      <p>Install <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> and set up <a href="https://developers.openai.com/codex/auth/">Codex access</a>. Run <code>sbx create --help</code> on your computer and look for <code>--display</code>, the experimental option that shows Chromium on your desktop. <a href="security.html#display">Missing the flag?</a></p>
-      <p>Sign in to Codex in your terminal if prompted, then sign in to the app yourself in Chromium. For Sessionize and Studio, Codex can act with your account permissions. <a href="security.html#practices">Best practices</a> · <a href="security.html#clipboard">Pasting into Chromium</a></p>
-    </aside>
-  </section>
-  <section id="assembly" aria-labelledby="how">
-    <h2 id="how">How the kits fit together</h2>
-    <p class="lead">The first word after <code>sbx run</code> picks the agent. Each <code>--kit</code> adds a part. Keep the browser, swap the app, and include a sign-in provider when you need one. Choose a new sandbox name when you change the mix.</p>
-    <figure>
-      <svg viewBox="0 0 440 476" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
-        <defs>
-          <g id="plate">
-            <path fill="#151b26" d="M26 60 190 8l164 52v17l-164 54L26 77Z"/>
-            <path fill="#fff5d9" d="M26 60 190 8l164 52-164 54Z"/>
-            <path fill="#ff642d" d="M26 60l164 54v17L26 77Z"/>
-            <path stroke="#fff5d9" d="m205 117 28-9m8-3 12-4"/>
-          </g>
-          <g id="guide" stroke-width="1.6"><path d="M367 60h68"/><circle cx="367" cy="60" r="4" fill="currentColor"/></g>
-        </defs>
-        <path stroke-dasharray="5 7" stroke-width="1.5" d="M26 60v355M354 60v355M190 50v400"/>
-        <use href="#plate" y="341"/><use href="#guide" y="341"/>
-        <path stroke-width="6" d="m110 394 68-22m-48 29 68-22m-48 29 68-22m-48 29 68-22m-48 29 68-22"/>
-        <use href="#plate" y="227"/><use href="#guide" y="227"/>
-        <g fill="#fffdf4">
-          <path d="m105 249 156-49v84l-156 50Z"/><path d="m105 249-10-5 155-49 11 5m-166 44v84l10 6"/>
-          <path fill="#173dcc" d="m105 249 156-49v20l-156 49Z"/>
-          <path d="m118 282 54-17v32l-54 17Zm65-19 59-19m-59 31 42-13"/>
-        </g>
-        <use href="#plate" y="113"/><use href="#guide" y="113"/>
-        <path fill="#173dcc" d="m105 175 85-28 85 28-85 28Z"/>
-        <path stroke="#fff5d9" stroke-width="4" d="m150 175 25 1-2 9m11-3 36-12"/>
-        <use href="#guide"/>
-        <g fill="#ff642d">
-          <path d="m97 61 145-47 40 12v46l-145 47-40-13Z"/>
-          <path d="m97 61 40 13 145-48M137 74v45"/>
-          <path fill="#fff5d9" d="m154 80 65-21v22l-65 21Z"/>
-          <path d="M235 57v18m9-21v18m9-21v18m9-21v18"/>
-        </g>
-      </svg>
-      <figcaption>
-        <div><h3>Application kit</h3><p>Sessionize and Studio add network rules and task instructions. With LinkedIn, you browse manually while Codex drafts from notes.</p></div>
-        <div><h3>Agent · Codex</h3><p>Runs in your terminal. For Sessionize and Studio, Codex uses Chrome DevTools MCP to work in the tabs you see.</p></div>
-        <div><h3>Browser · Chromium</h3><p>Opens a desktop window with a profile stored in the sandbox.</p><div class="sources"><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium source</a><a href="https://hub.docker.com/r/olegselajev241/sbx-chromium-display">Docker Hub</a></div></div>
-        <div><h3>Sign-in provider · Google</h3><p>Lets Chromium reach Google Accounts. Studio always needs it. For other apps, include it only if you sign in with Google.</p><div class="sources"><a href="https://github.com/shelajev/youtube-studio-sbx-kit/tree/main/google-signin">Sign-in source</a><a href="https://hub.docker.com/r/olegselajev241/sbx-google-signin">Docker Hub</a></div></div>
-      </figcaption>
-    </figure>
-    <p class="lead">These kits use Codex and Chromium. Other agents and browsers need compatible tools. With browser automation, sign in yourself and ask Codex to work in the tab you just opened. For LinkedIn, <code>--kit-arg automation=off</code> leaves browsing to you.</p>
-  </section>
-</main>
-<footer><a href="https://github.com/shelajev">Oleg Šelajev</a><a href="security.html">Security and network access</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes docs ↗</a></footer>
-</body>
-</html>
+    <p id="part-info" aria-live="polite">Use the same kits with Codex, Claude Code, Cursor Agent or OpenCode. Switch agents in a fresh sandbox.</p>
+    <a href="marketplace.html" class="action">Explore the kits <span>↗</span></a>
+  </div>
+</section>
+
+</main><footer class="wrap"><a href="index.html">SBX Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Sandbox access</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
