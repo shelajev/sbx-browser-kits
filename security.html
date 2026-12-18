@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sandbox access · sbx Browser Kits</title>
+<title>Security · sbx Browser Kits</title>
 <meta name="description" content="Choose an app, agent and browser access in Docker Sandboxes.">
 <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="site.css">
 </head>
@@ -12,13 +12,13 @@
 <main id="main">
 
   <article>
-    <h1>Sandbox access</h1>
+    <h1>Security</h1>
     <section>
       <h2 id="practices">Best practices</h2>
       <div><p>Run each command from a fresh, empty folder. By default, <code>sbx run</code> mounts the current folder read/write. Keep your home directory, SSH keys, browser profiles and project secrets outside it.</p><p>To keep your shared agent instructions and tools out of a new sandbox, add <code>--skills off</code> after <code>--display</code>. The quickstarts use your sbx defaults.</p><p>To start without a host folder, replace <code>sbx run</code> with <code>sbx create</code> in the kit command, then run <code>sbx run --name</code> followed by the sandbox name.</p></div>
     </section>
     <section>
-      <h2>Choose your agent</h2><div><p>The Chromium kit registers Chrome DevTools MCP for Codex, Claude Code, Cursor Agent, OpenCode and Gemini CLI when installed in the sandbox. The marketplace offers the four agents available directly in the sbx build used here. Check <code>sbx run --help</code> for your options.</p><p>In the marketplace, choose an agent to change the first argument of <code>sbx run</code>. The Chromium kit supplies the browser, the app kit adds instructions and network rules, and the optional sign-in kit lets you reach Google Accounts.</p></div></section><section><h2>Sign in yourself</h2>
+      <h2>Choose your agent</h2><div><p>The Chromium kit registers Chrome DevTools MCP for Codex, Claude Code, Cursor Agent, OpenCode and Gemini CLI when installed in the sandbox. The marketplace lists four agents that work with both the browser tools and a direct <code>sbx run</code> command. <a href="https://github.com/shelajev/youtube-studio-sbx-kit#run-the-same-kits-with-antigravity">Antigravity with YouTube Studio</a> uses <code>sbx env run</code> from the kit repository. Check <code>sbx run --help</code> for your options.</p><p>In the marketplace, choose an agent to change the first argument of <code>sbx run</code>. The Chromium kit supplies the browser, the app kit adds instructions and network rules, and the optional sign-in kit lets you reach Google Accounts.</p></div></section><section><h2>Sign in yourself</h2>
       <div>
         <p>Enter passwords and verification codes in the sandbox Chromium window. Keep them out of chat. Use an account with only the permissions you need for the task.</p>
         <p>Each sandbox keeps its own Chromium profile. If you use Google to sign in, Google and the app share that profile. Processes running as the same sandbox user, including your agent, can access session data. Your model provider may receive page content or notes you paste into chat.</p>
@@ -67,4 +67,4 @@ sbx run --help</code></pre>
 </section>
 <section><h2>When you’re done</h2><div><p>Sign out in Chromium before you finish. Stopping a sandbox preserves its state, which can include your login session. To stop it, run <code>sbx stop NAME</code> on your computer. Replace <code>NAME</code> with the sandbox name from your command.</p><p>If you no longer need the sandbox, save your work before running <code>sbx rm NAME</code>. This permanently deletes the sandbox state. Files in shared host folders remain.</p></div></section></article>
 
-</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Sandbox access</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

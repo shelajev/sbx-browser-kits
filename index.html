@@ -4,6 +4,8 @@
 <title>Your agent needs one app · sbx Browser Kits</title>
 <meta name="description" content="Choose the agent, browser access and app in one Docker Sandboxes command.">
 <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="picker.css">
+<script defer src="picker.js"></script>
 <script defer src="story.js"></script></head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,20 +25,22 @@
 </section>
 <section class="cutaway" id="story">
   <div class="wrap">
-    <small>Two windows on the same desktop</small>
-    <h2>Which one would<br>you share?</h2>
-    <div class="profiles">
+    <small>Same page, different profiles</small>
+    <h2>Which window would you let your agent control?</h2>
+    <div id="picker"></div>
+    <div class="profiles" aria-live="polite" aria-atomic="true">
       <div>
         <img src="assets/everyday.svg" width="800" height="486" loading="lazy" alt="Illustration of Studio open beside Inbox, Payroll and Photos, above a row of personal bookmarks.">
         <h3>Your everyday browser</h3>
-        <p>You opened YouTube Studio. In the next tab, you’re already signed in to your inbox. The same browser remembers your payroll and photo accounts, too.</p>
+        <p>You want help with YouTube Studio. Your inbox, payroll and photos are open in the same window.</p>
       </div>
       <div>
         <img src="assets/sandbox.svg" width="800" height="486" loading="lazy" alt="Illustration of the same Studio page in a separate Chromium window with a single tab.">
         <h3>A browser for the job</h3>
-        <p>Docker Sandboxes (sbx) opens Chromium with a fresh profile alongside your agent. You sign in to Studio yourself. Your other logins stay in your everyday browser.</p>
+        <p>Docker Sandboxes (sbx) opens Chromium with a fresh profile. Sign in to YouTube Studio. Your other logins stay in your everyday browser.</p>
       </div>
     </div>
+    <p class="limits">Your agent can read and edit files in the folder where you start sbx. Start in an empty one. By default, sbx blocks connections unless a rule allows them. <a href="security.html#practices">Security best practices ↗</a></p>
   </div>
 </section>
 <section class="key wrap">
@@ -44,22 +48,22 @@
   <div>
     <small>Working together</small>
     <h2>You still have<br>the mouse.</h2>
-    <p>Sometimes it’s easier to show your agent what you mean. Open the page, sign in yourself and say, “Take it from here.” You can see what your agent does in the same window and pick up where it leaves off.</p>
-    <p>In a shared session, the agent can act with your account permissions. If you want to handle every click, leave browser automation off when you start the sandbox. You still get a separate profile and an agent you can ask for advice in the terminal.</p>
+    <p>Open the page. Sign in. When you’re ready, tell your agent, “Take it from here.” You can watch in the same window and step in whenever you like.</p>
+    <p>With automation on, your agent can act as you on sites you’ve signed in to. Prefer to handle every click? Start with automation off and ask your agent for advice in the terminal.</p>
   </div>
 </section>
 <section class="layers wrap" aria-labelledby="agent-choice">
   <div><small>Find a kit</small><h2 id="agent-choice">Which agent<br>do you use?</h2></div>
   <div>
-    <p>A kit adds something to a Docker Sandbox. Pair the Chromium kit with an app kit to give your agent a browser, instructions for the app and network access to the sites it needs.</p>
-    <p>Choose an agent to see its launch command in the marketplace. Switch agents later by reusing the kits in a fresh sandbox and signing in again.</p>
+    <p>A kit adds tools or instructions to your sandbox. The Chromium kit opens the browser and can give your agent browser controls. The app kit tells your agent how to use the app and adds the sites it needs to the sandbox’s allowed list.</p>
+    <p>Pick your agent to get started. Want to switch? Use the same kits in a fresh sandbox.</p>
     <div class="agents">
       <a href="marketplace.html?agent=codex">Codex <span aria-hidden="true">→</span></a>
       <a href="marketplace.html?agent=claude">Claude Code <span aria-hidden="true">→</span></a>
-      <a href="marketplace.html?agent=cursor">Cursor Agent <span aria-hidden="true">→</span></a>
       <a href="marketplace.html?agent=opencode">OpenCode <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/shelajev/youtube-studio-sbx-kit#run-the-same-kits-with-antigravity"><b>Antigravity<small>YouTube Studio guide</small></b> <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
-</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Sandbox access</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

@@ -193,3 +193,38 @@ header{border-bottom:1px solid var(--line)}
 @media(max-width:480px){.agents{grid-template-columns:1fr}}
 
 .pitch small{text-transform:none}
+
+/* Both illustrations and captions share grid cells to keep the page still. */
+#picker{color-scheme:light;line-height:1}
+#picker button{font:600 .96rem/1 Body,sans-serif;color:#414744}
+#picker button:is([aria-checked=true],:hover){filter:none;color:#101113}
+#picker button:focus-visible{outline:2px solid #1855a1;outline-offset:1px}
+#story[data-active] .wrap{
+  display:grid;grid-template-columns:39% 57%;column-gap:4%;
+  grid-template-areas:"label window" "title window" "switch window" "caption window";
+  align-content:center;grid-template-rows:auto auto auto auto
+}
+[data-active] small{grid-area:label;align-self:end}
+[data-active] h2{grid-area:title;font-size:clamp(2.5rem,4.05vw,3.8rem)}
+[data-active] #picker{grid-area:switch;margin:1.75rem 0}
+[data-active] .profiles,[data-active] .profiles>div{display:contents}
+[data-active] .profiles img{grid-area:window;margin:0;align-self:center}
+[data-active] .profiles h3,[data-active] .profiles p{grid-area:caption}
+[data-active] .profiles h3{font-size:1.35rem}
+[data-active] .profiles p{margin:2.1rem 0 0;max-width:37ch}
+[data-active=everyday] .profiles>div:last-child>*,
+[data-active=sandbox] .profiles>div:first-child>*{visibility:hidden}
+@media(max-width:850px){
+  #story[data-active] .wrap{
+    grid-template-columns:100%;grid-template-areas:"label" "title" "switch" "window" "caption"
+  }
+  [data-active] h2{font-size:clamp(2.65rem,9vw,4.4rem)}
+  [data-active] .profiles img{margin-bottom:1.65rem}
+  [data-active] .profiles p{max-width:48ch}
+}
+.cutaway .limits{max-width:76ch;margin-top:2.5rem;font-size:1rem;color:#37403d}
+[data-active] .limits{grid-column:1/-1}
+.limits a{font-weight:600;white-space:nowrap}
+.agents b{font-weight:inherit}
+.agents small{font:400 .85rem/1.35 Body,sans-serif;letter-spacing:0;text-transform:none;color:#c3cbca;margin:.2rem 0 0}
+#agy:not([hidden]){display:block;margin-top:.25rem}
