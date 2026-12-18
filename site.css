@@ -222,8 +222,5 @@ header{border-bottom:1px solid var(--line)}
   [data-active] .profiles img{margin-bottom:1.65rem}
   [data-active] .profiles p{max-width:48ch}
 }
-.cutaway .limits{max-width:76ch;margin-top:2.5rem;font-size:1rem;color:#37403d}
-[data-active] .limits{grid-column:1/-1}
-.limits a{font-weight:600;white-space:nowrap}
 #agy a{display:inline;margin:0}
 #connect-agy pre{margin:1rem 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);padding:1rem}
