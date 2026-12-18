@@ -21,7 +21,10 @@ function update() {
   if (!app) return;
   for (const [id,b] of choices) b.setAttribute('aria-pressed',String(selected===id));
   current = recipe(selected,agent.value,requestedLogin,requestedMode);
-  byId('agy').hidden = selected !== 'studio';
+  byId('agy').hidden = agent.value !== 'antigravity';
+  byId('connect-agy').hidden = !current.register;
+  byId('register-agy').textContent = current.register;
+  byId('restart-agy').textContent = 'sbx run --name ' + current.name;
   const linked = selected === 'linkedin';
   mode.disabled = linked;
   mode.value = current.manual ? 'manual' : 'shared';

@@ -225,6 +225,5 @@ header{border-bottom:1px solid var(--line)}
 .cutaway .limits{max-width:76ch;margin-top:2.5rem;font-size:1rem;color:#37403d}
 [data-active] .limits{grid-column:1/-1}
 .limits a{font-weight:600;white-space:nowrap}
-.agents b{font-weight:inherit}
-.agents small{font:400 .85rem/1.35 Body,sans-serif;letter-spacing:0;text-transform:none;color:#c3cbca;margin:.2rem 0 0}
-#agy:not([hidden]){display:block;margin-top:.25rem}
+#agy a{display:inline;margin:0}
+#connect-agy pre{margin:1rem 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);padding:1rem}

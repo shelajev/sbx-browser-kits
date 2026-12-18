@@ -1,6 +1,6 @@
 'use strict';
 
-const agents = {codex:'Codex', claude:'Claude Code', cursor:'Cursor Agent', opencode:'OpenCode'};
+const agents = {codex:'Codex', claude:'Claude Code', cursor:'Cursor Agent', opencode:'OpenCode', antigravity:'Antigravity'};
 const apps = {
   sessionize: {
     title:'Sessionize', address:'https://sessionize.com/login', source:'sessionize',
@@ -30,7 +30,11 @@ function recipe(id,agent,provider,mode) {
   const name = app.base + (id === 'linkedin' ? (google ? '-google' : '-email') : '')
     + (id === 'sessionize' && google ? '-google' : '')
     + (agent === 'codex' ? '' : '-' + agent) + (manual && id !== 'linkedin' ? '-manual' : '');
-  const lines = ['sbx run ' + agent + ' --name ' + name + ' --display'];
+  const workload = agent === 'antigravity' ? 'sbx/antigravity:latest' : agent;
+  const register = agent === 'antigravity' && !manual
+    ? 'sbx exec ' + name + ' agy mcp add chrome-devtools /opt/sbx-chromium/bin/sbx-browser-mcp'
+    : '';
+  const lines = ['sbx run ' + workload + ' --name ' + name + ' --display'];
   const kit = (part,version) => lines.push('  --kit docker.io/olegselajev241/sbx-' + part + ':' + version);
   kit('chromium-display', id === 'linkedin' ? '2.2.4' : '2.2.1');
   if (google) kit('google-signin',app.google);
@@ -41,7 +45,7 @@ function recipe(id,agent,provider,mode) {
       'Browser tools are off. You browse with a separate profile. The agent still has shell access to files in the sandbox, including that profile.'
     : 'Your agent can read and act in these tabs with your account permissions. You can use the same window yourself.';
   const next = manual ? app.manual : 'In your terminal, try asking ' + agents[agent] + ' this question.';
-  return {name, lines, manual, google, permission, next, command:lines.join(' ' + String.fromCharCode(92) + '\n')};
+  return {name, lines, register, manual, google, permission, next, command:lines.join(' ' + String.fromCharCode(92) + '\n')};
 }
 function searchApps(query) {
   const words = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
