@@ -226,7 +226,7 @@ header{border-bottom:1px solid var(--line)}
   [data-active] .profiles p{max-width:48ch}
 }
 #agy a{display:inline;margin:0}
-#connect-agy pre{margin:1rem 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);padding:1rem}
+#connect-agy pre,#show-browser pre{margin:1rem 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);padding:1rem}
 
 .directory{padding-block:3rem 5rem;border-top:1px solid var(--line)}
 .directory h3{margin:2rem 0 1rem}

@@ -34,7 +34,7 @@
       <label for="mode">Browser tools</label>
       <select id="mode" aria-describedby="permission"></select>
       <p id="permission"></p>
-      <a href="security.html#access">What these settings control ↗</a>
+      <a href="security.html#access">Compare browser modes ↗</a>
       <p hidden id="agy">The <a href="https://hub.docker.com/r/sbx/antigravity">Antigravity kit</a> lets the agent run tools without asking for approval.</p>
     </div>
     <div class="output">
@@ -53,13 +53,18 @@
         <div><span>Terminal</span><button id="copy">Copy command</button></div>
         <pre><code id="command"></code></pre>
       </div>
-      <p class="hint">Paste this command into your terminal from an empty folder. sbx shares that folder with the sandbox. Your agent starts in the terminal and <code>--display</code> opens Chromium on your desktop.</p>
+      <p class="hint">Paste this command into your terminal from an empty folder. sbx shares that folder with the sandbox. Your agent starts in the terminal and <code>--display</code> enables desktop windows.</p>
       <p id="selection" class="sr" role="status"></p>
       <div hidden id="connect-agy">
         <h3>Connect Antigravity to Chromium</h3>
         <p>Once per sandbox, run this in a second terminal on your computer.</p>
         <pre><code id="register-agy"></code></pre>
         <p>Quit Antigravity, then restart it with <code id="restart-agy"></code> to load the browser tools.</p>
+      </div>
+      <div hidden id="show-browser">
+        <h3>Show Chromium to sign in</h3>
+        <p>Advanced mode starts hidden. Run this in another terminal on your computer.</p>
+        <pre><code id="show-command"></code></pre>
       </div>
       <h3>In the Chromium window</h3>
       <p>Open <strong id="open-app"></strong> in sandbox Chromium and sign in yourself. <span id="next"></span></p>

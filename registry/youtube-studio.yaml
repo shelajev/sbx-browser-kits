@@ -8,7 +8,7 @@ task: Compare video views and watch time.
 terms: videos analytics views channel subscribers creator performance youtube studio
 manual: Open Analytics, then give your agent a few numbers to compare. You control what you share.
 prompt: Which five published videos got the most views in the last 90 days? Show the date range, views and watch hours. Leave the channel unchanged.
-modes: [shared, manual]
+modes: [shared, manual, advanced]
 logins:
   google-signin: studio-review
 icon: studio

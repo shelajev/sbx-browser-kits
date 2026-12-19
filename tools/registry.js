@@ -3,7 +3,7 @@ import { parseDocument } from 'yaml';
 import assert from 'node:assert/strict';
 
 export const agents = {codex:'Codex', claude:'Claude Code', antigravity:'Antigravity', cursor:'Cursor Agent', opencode:'OpenCode'};
-export const modes = {manual:'Manual browsing', shared:'Shared browsing'};
+export const modes = {manual:'Manual browsing', shared:'Shared browsing', advanced:'Advanced (detachable)'};
 export const versionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const fields = {
@@ -48,6 +48,7 @@ function validate(id,k,registry) {
   if (k.icon) assert.match(k.icon,slug);
   assert(Array.isArray(k.modes) && k.modes.includes('manual') && new Set(k.modes).size===k.modes.length &&
     k.modes.every(m=>typeof m==='string' && Object.hasOwn(modes,m)), 'Invalid modes');
+  assert(!k.modes.includes('advanced') || k.modes.includes('shared'),'Advanced requires shared browsing');
   assert.equal(k.modes.includes('shared'),Boolean(k.prompt),'Shared browsing requires a prompt');
   assert(!k.explicitAgent || k.prompt);
   assert(k.logins && typeof k.logins==='object' && !Array.isArray(k.logins) && Object.keys(k.logins).length,'Missing sign-ins');
@@ -59,22 +60,26 @@ function validate(id,k,registry) {
 
 function recipe(browser,app,provider,base,agent,mode) {
   const manual = mode==='manual';
+  const advanced = mode==='advanced';
   const single = app.modes.length===1;
-  const name = base + (agent==='codex'?'':'-'+agent) + (manual && !single?'-manual':'');
+  const name = base + (agent==='codex'?'':'-'+agent) + (advanced?'-advanced':manual && !single?'-manual':'');
   const workload = agent==='antigravity'?'sbx/antigravity:1.6.0':agent;
   const register = agent==='antigravity' && !manual
     ? 'sbx exec '+name+' agy mcp add chrome-devtools /opt/sbx-chromium/bin/sbx-browser-mcp' : '';
   const lines = ['sbx run '+workload+' --name '+name+' --display'];
-  for (const kit of [browser,provider,app].filter(Boolean))
+  const automation = manual ? 'off' : advanced ? 'advanced' : app.explicitAgent ? 'agent' : null;
+  for (const kit of [browser,provider,app].filter(Boolean)) {
     lines.push('  --kit docker.io/olegselajev241/sbx-'+kit.id+':'+kit.version);
-  if (manual) lines.push('  --kit-arg automation=off');
-  else if (app.explicitAgent) lines.push('  --kit-arg automation=agent');
+    if (kit===browser && automation) lines.push('  --kit-arg automation='+automation);
+  }
+  const show = advanced ? 'sbx exec '+name+' sbx-chrome show' : '';
   const permission = manual
     ? (single ? app.title+' requires manual browsing here. ' : '') +
       'Browser tools are off. You browse with a separate profile. The agent still has shell access to files in the sandbox, including that profile.'
-    : 'Your agent can read and act in these tabs with your account permissions. You can use the same window yourself.';
+    : 'Your agent can read and act in these tabs with your account permissions. ' +
+      (advanced ? 'Chromium starts hidden. Your agent can keep working when you close the outer window.' : 'You can use the same window yourself.');
   const next = manual ? app.manual : (app.intro ? app.intro+' ' : '')+'In your terminal, try asking '+agents[agent]+' this question.';
-  return {name,register,manual,permission:permission+(provider?.notice?' '+provider.notice:''),next,
+  return {name,register,show,manual,permission:permission+(provider?.notice?' '+provider.notice:''),next,
     command:lines.join(' '+String.fromCharCode(92)+'\n')};
 }
 
