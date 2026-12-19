@@ -28,7 +28,7 @@ function selectApp(id,preferred) {
   const app = apps.get(id);
   if (!app) return;
   options(login,Object.keys(app.logins).map(p=>[p,provider(p)?.title || app.emailLabel || 'Email and password']),preferred);
-  options(mode,app.modes.map(m=>[m,modes[m]]));
+  options(mode,Object.entries(modes).filter(([id])=>app.modes.includes(id)),app.modes[0]);
 }
 selectApp(apps.has(params.get('app'))?params.get('app'):apps.keys().next().value,params.get('login'));
 let current, copyTimer;
