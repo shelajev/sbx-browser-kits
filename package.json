@@ -1,0 +1,14 @@
+{
+  "name": "sbx-browser-kits",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.js",
+    "verify": "node tools/hub.js",
+    "pin": "node tools/hub.js pin",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

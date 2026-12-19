@@ -1,0 +1,14 @@
+kind: app
+title: LinkedIn
+version: 0.1.0
+digest: sha256:4b879bd2ce86de3a72cea023df7de799736cb8d6f844b479073a03f3da45a1ad
+access: linkedin.com, www.linkedin.com and the static, media and dms hosts under licdn.com on port 443.
+address: https://www.linkedin.com/login
+task: Draft follow-ups from your notes.
+terms: linkedin linked in messages networking contacts followup draft introductions
+manual: Browse and send messages yourself. Give your agent a few notes in the terminal if you want help drafting a reply.
+emailLabel: Email and password
+modes: [manual]
+logins:
+  email: linkedin-email
+  google-signin: linkedin-google

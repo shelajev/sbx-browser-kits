@@ -12,7 +12,7 @@
 <main id="main">
 <div id="catalog"><section class="market wrap" aria-labelledby="market-title">
   <div class="topline"><h2 id="market-title">Find a kit</h2><a href="#setup">What you’ll need ↓</a></div>
-  <p class="requirements">Use <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> with Display and an account for the agent you choose. These examples target macOS with sbx 0.56.</p>
+  <p class="requirements"><a href="#directory">Browse all kits ↓</a> · Use <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> with Display and an account for the agent you choose. These examples target macOS with sbx 0.56.</p>
   <div class="app-search" role="search">
     <label for="query">Search the marketplace</label>
     <div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -27,12 +27,12 @@
       <h3 id="app-name"></h3>
       <p id="app-task"></p>
       <label for="agent">Agent</label>
-      <select id="agent"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="antigravity">Antigravity</option><option value="cursor">Cursor Agent</option><option value="opencode">OpenCode</option></select>
+      <select id="agent"></select>
       <label for="login">Sign in to the app with</label>
-      <select id="login"><option value="email">Email and password</option><option value="google">Google</option></select>
-      <p hidden id="dev-login">The DEV kit lets the sandbox reach DEV and load its images. Choose your usual sign-in method. Selecting GitHub or Google adds access to that provider. Email needs neither.</p>
+      <select id="login"></select>
+      <p hidden id="hint"></p>
       <label for="mode">Browser tools</label>
-      <select id="mode" aria-describedby="permission"><option value="shared">Shared browsing</option><option value="manual">Manual browsing</option></select>
+      <select id="mode" aria-describedby="permission"></select>
       <p id="permission"></p>
       <a href="security.html#access">What these settings control ↗</a>
       <p hidden id="agy">The <a href="https://hub.docker.com/r/sbx/antigravity">Antigravity kit</a> lets the agent run tools without asking for approval.</p>
@@ -45,8 +45,7 @@
         <p>Choose your agent and browser tools when you create the sandbox. If you reuse an existing name, sbx can reopen the old sandbox. Use a fresh name after changing a kit or its settings.</p>
         <p>
           <a id="source">App kit source ↗</a>
-          <a hidden id="github-source" href="https://github.com/shelajev/github-signin-sbx-kit">GitHub sign-in kit ↗</a>
-          <a hidden id="google-source" href="https://github.com/shelajev/youtube-studio-sbx-kit/tree/main/google-signin">Google sign-in kit ↗</a>
+          <a hidden id="provider-source"></a>
           <a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a>
         </p>
       </details>
@@ -69,33 +68,6 @@
     </div>
   </div>
 </section>
-<noscript><section class="wrap fallback"><h2>Kit marketplace</h2><p>These examples use Codex. Run from an empty folder with Docker Sandboxes and Display enabled. The first two apps share tabs with your agent. LinkedIn and DEV use manual browsing in these examples.</p><details><summary>Sessionize · Classic Login</summary><pre><code>sbx run <b>codex</b> --name sessionize-review --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-sessionize</b>:0.1.3</code></pre></details><details><summary>Sessionize · Google</summary><pre><code>sbx run <b>codex</b> --name sessionize-review-google --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.2 \
-  --kit docker.io/olegselajev241/<b>sbx-sessionize</b>:0.1.3</code></pre></details><details><summary>YouTube Studio · Google</summary><pre><code>sbx run <b>codex</b> --name studio-review --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.2 \
-  --kit docker.io/olegselajev241/<b>sbx-youtube-studio</b>:0.2.2</code></pre></details><details><summary>LinkedIn · Email</summary><pre><code>sbx run <b>codex</b> --name linkedin-email --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-linkedin</b>:0.1.0 \
-  --kit-arg <b>automation=off</b></code></pre></details><details><summary>LinkedIn · Google</summary><pre><code>sbx run <b>codex</b> --name linkedin-google --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.2 \
-  --kit docker.io/olegselajev241/<b>sbx-linkedin</b>:0.1.0 \
-  --kit-arg <b>automation=off</b></code></pre></details><details><summary>DEV Community · GitHub</summary><pre><code>sbx run <b>codex</b> --name devto-github-manual --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-github-signin</b>:0.1.0 \
-  --kit docker.io/olegselajev241/<b>sbx-devto</b>:0.1.0 \
-  --kit-arg <b>automation=off</b></code></pre></details>
-<details><summary>DEV Community · Google</summary><pre><code>sbx run <b>codex</b> --name devto-google-manual --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-google-signin</b>:0.2.2 \
-  --kit docker.io/olegselajev241/<b>sbx-devto</b>:0.1.0 \
-  --kit-arg <b>automation=off</b></code></pre></details>
-<details><summary>DEV Community · Email</summary><pre><code>sbx run <b>codex</b> --name devto-email-manual --display \
-  --kit docker.io/olegselajev241/<b>sbx-chromium-display</b>:2.2.5 \
-  --kit docker.io/olegselajev241/<b>sbx-devto</b>:0.1.0 \
-  --kit-arg <b>automation=off</b></code></pre></details></section></noscript></div>
+{{fallback}}
+{{directory}}</div>
 </main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
