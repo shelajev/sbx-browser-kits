@@ -9,7 +9,7 @@ terms: speaker bio profile submission conference abstract cfp presentations writ
 manual: Paste a talk abstract in the terminal and ask for a shorter version. You decide what to submit.
 prompt: Which of my saved talks appear on my public profile? Flag duplicate titles and leave Sessionize unchanged.
 emailLabel: Classic Login
-modes: [shared, manual]
+modes: [shared, manual, advanced]
 logins:
   email: sessionize-review
   google-signin: sessionize-review-google

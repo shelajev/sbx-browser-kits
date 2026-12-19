@@ -18,7 +18,10 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
     if (k.kind==='app') for (const p in k.logins) assert(market.includes('?app='+k.id+'&amp;login='+p+'#catalog'));
   }
   const commands = Object.entries(recipes).filter(([key])=>key.endsWith('/codex'));
-  for (const [,row] of commands) assert(market.includes('<code>'+row.command+'</code>'));
+  for (const [,row] of commands) {
+    assert(market.includes('<code>'+row.command+'</code>'));
+    if (row.show) assert(market.includes('<code>'+row.show+'</code>'));
+  }
   assert.equal(market.match(/<code>sbx run codex /g).length,commands.length);
   for (const [,id] of read('app.js').matchAll(/byId\('([^']+)'\)/g)) assert(market.includes('id="'+id+'"'),id);
   for (const page of [market,security,read('index.html')]) {

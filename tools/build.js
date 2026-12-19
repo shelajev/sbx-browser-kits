@@ -21,7 +21,9 @@ for (const app of apps) {
   for (const p of logins) for (const mode of app.modes) {
     const row = recipes[[app.id,p,mode,'codex'].join('/')];
     fallback.push('<details><summary>'+escape([app.title,label(app,p),modes[mode]].join(' · '))+
-      '</summary><p>'+escape(row.permission)+'</p><pre><code>'+escape(row.command)+'</code></pre><p>Open '+
+      '</summary><p>'+escape(row.permission)+'</p><pre><code>'+escape(row.command)+'</code></pre>'+
+      (row.show?'<p>Show Chromium from another terminal on your computer.</p><pre><code>'+escape(row.show)+'</code></pre>':'')+
+      '<p>Open '+
       escape(app.address)+' in sandbox Chromium and sign in yourself.</p></details>');
   }
 }

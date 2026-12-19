@@ -55,6 +55,8 @@ function update() {
   byId('command').textContent = current.command;
   byId('copy').textContent = 'Copy command';
   byId('selection').textContent = [app.title, agents[agent.value], login.selectedOptions[0].textContent, mode.selectedOptions[0].textContent].join(', ');
+  byId('show-browser').hidden = !current.show;
+  byId('show-command').textContent = current.show;
   byId('open-app').textContent = app.address;
   byId('next').textContent = current.next;
   byId('prompt').hidden = current.manual;

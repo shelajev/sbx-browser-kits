@@ -9,7 +9,7 @@ terms: dev.to github blog article writing feedback
 manual: Open a draft and paste a paragraph into the agent's chat in the terminal. Ask which step a new reader might miss.
 prompt: Review the draft I have open. What is the first step a new reader might miss? Suggest one change in chat. Leave the draft untouched.
 emailLabel: Email and password
-modes: [manual, shared]
+modes: [manual, shared, advanced]
 logins:
   github-signin: devto-github
   google-signin: devto-google

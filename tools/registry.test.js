@@ -12,7 +12,13 @@ test('each declared route generates a command for every agent',()=>{
       assert.deepEqual(refs.map(m=>m[1]),['chromium-display',login,app.id].filter(k=>k!=='email'));
       for (const [,id,v] of refs) assert.equal(v,kits.find(k=>k.id===id).version);
       assert.equal(row.command.includes('automation=off'),mode==='manual');
-      assert.equal(Boolean(row.register),agent==='antigravity' && mode==='shared');
+      assert.equal(Boolean(row.register),agent==='antigravity' && mode!=='manual');
+      const flag = mode==='manual' ? 'off' : mode==='advanced' ? 'advanced' : app.explicitAgent ? 'agent' : null;
+      const lines = row.command.split('\n').map(l=>l.trim().replace(/ \\$/, ''));
+      assert.equal(lines.filter(l=>l.startsWith('--kit-arg')).length,flag ? 1 : 0);
+      if (flag) assert.equal(lines[2],'--kit-arg automation='+flag);
+      assert.equal(row.show,mode==='advanced' ? 'sbx exec '+row.name+' sbx-chrome show' : '');
+      if (mode==='advanced') assert.match(row.name,/-advanced$/);
       count++;
     }
   }
@@ -24,7 +30,9 @@ test('preserve supported sign-ins and permissions',()=>{
   assert.equal(r['devto/github-signin/manual/codex'].name,'devto-github-manual');
   assert.match(r['devto/github-signin/manual/codex'].permission,/repository pages/);
   assert.match(r['devto/email/shared/codex'].command,/automation=agent/);
-  assert(!Object.keys(r).some(k=>k.startsWith('linkedin/') && k.includes('/shared/')));
+  assert(!Object.keys(r).some(k=>k.startsWith('linkedin/') && !k.includes('/manual/')));
+  for (const id of ['devto','sessionize','youtube-studio'])
+    assert(Object.keys(r).some(k=>k.startsWith(id+'/') && k.includes('/advanced/')));
   assert(!Object.keys(r).some(k=>k.startsWith('youtube-studio/email/')));
   assert.equal(r['sessionize/google-signin/shared/codex'].name,'sessionize-review-google');
 });
@@ -46,7 +54,7 @@ test('new provider is opt-in and one pin updates only its consumers',()=>{
 test('invalid descriptors fail before rendering',()=>{
   for (const patch of [{logins:{missing:'demo'}},{logins:{linkedin:'demo'}},{logins:{email:'demo;whoami'}},
     {logins:{email:'linkedin-email'}},{command:'echo hi'},{source:'../demo'},{digest:'bad'},
-    {address:'javascript:alert(1)'},{title:'<script>'},{modes:['advanced']},{version:'latest'}]) {
+    {address:'javascript:alert(1)'},{title:'<script>'},{modes:['manual','advanced']},{version:'latest'}]) {
     const data = readRegistry();
     Object.assign(data.devto,patch);
     assert.throws(()=>compile(data));
