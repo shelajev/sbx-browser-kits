@@ -1,0 +1,41 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFileSync,existsSync} from 'node:fs';
+import {parse} from 'yaml';
+import {compile,readRegistry} from './registry.js';
+
+test('site contains exactly the registered kits and all Codex quickstarts',()=>{
+  const read = file=>readFileSync('_site/'+file,'utf8');
+  const {kits,recipes} = compile(readRegistry());
+  execFileSync(process.execPath,['tools/build.js']);
+  const market = read('marketplace.html');
+  const security = read('security.html');
+  const entries = JSON.parse(read('catalog.json')).kits;
+  assert.deepEqual(entries.map(k=>k.id).sort(),kits.map(k=>k.id).sort());
+  for (const k of kits) {
+    assert(market.includes(k.hub) && security.includes(k.source));
+    if (k.kind==='app') for (const p in k.logins) assert(market.includes('?app='+k.id+'&amp;login='+p+'#catalog'));
+  }
+  const commands = Object.entries(recipes).filter(([key])=>key.endsWith('/codex'));
+  for (const [,row] of commands) assert(market.includes('<code>'+row.command+'</code>'));
+  assert.equal(market.match(/<code>sbx run codex /g).length,commands.length);
+  for (const [,id] of read('app.js').matchAll(/byId\('([^']+)'\)/g)) assert(market.includes('id="'+id+'"'),id);
+  for (const page of [market,security,read('index.html')]) {
+    for (const [,path] of page.matchAll(/(?:src|href)="([^"?#]+)/g))
+      if (!path.includes(':')) assert(existsSync('_site/'+path),path);
+  }
+  assert(!existsSync('_site/registry'));
+  execFileSync(process.execPath,['tools/build.js']);
+  assert.equal(read('marketplace.html'),market);
+});
+
+test('the Pages job deploys only a successful main build',()=>{
+  const workflow = parse(readFileSync('.github/workflows/pages.yml','utf8'));
+  const {build,deploy} = workflow.jobs;
+  assert.equal(deploy.needs,'build');
+  assert.equal(build.steps.at(-1).if,deploy.if);
+  assert.match(deploy.if,/refs\/heads\/main/);
+  assert(!workflow.on.pull_request_target && !build.permissions);
+  assert.deepEqual(workflow.permissions,{contents:'read'});
+});

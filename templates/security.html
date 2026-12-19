@@ -34,13 +34,8 @@
     <section>
       <h2>Which sites can load</h2>
       <div>
-        <p>By default, Docker Sandboxes blocks connections unless a rule allows them. Kits add to existing rules. Every process in the sandbox shares that access. The <a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit</a> adds no destinations on its own.</p>
-        <p><a href="https://github.com/shelajev/sessionize-sbx-kit">Sessionize</a> adds <code>sessionize.com</code> and <code>cdn.sessionize.com</code>. Other sign-in providers may need more hosts.</p>
-        <p><a href="https://github.com/shelajev/devto-sbx-kit">DEV Community</a> adds <code>dev.to</code>, <code>assets.dev.to</code> and <code>media2.dev.to</code> on port 443.</p>
-        <p>The <a href="https://github.com/shelajev/github-signin-sbx-kit">GitHub sign-in kit</a> adds <code>github.com</code> and <code>github.githubassets.com</code> on port 443. Every process in the sandbox can reach repository pages. Your GitHub session may stay active after you return to DEV.</p>
-        <p><a href="https://github.com/shelajev/youtube-studio-sbx-kit">YouTube Studio</a> adds YouTube pages, account redirects, images and fonts. You can review analytics even if playback fails because the kit leaves out rotating video stream hosts.</p>
-        <p><a href="https://github.com/shelajev/linkedin-sbx-kit">LinkedIn</a> adds <code>linkedin.com</code>, <code>www.linkedin.com</code> and the <code>static</code>, <code>media</code> and <code>dms</code> hosts under <code>licdn.com</code> on port 443.</p>
-        <p>The <a href="https://github.com/shelajev/youtube-studio-sbx-kit/tree/main/google-signin">Google Sign-in kit</a> adds specific Google Accounts hosts, including regional destinations. Other Google services have separate access requirements.</p>
+        <p>By default, Docker Sandboxes blocks connections unless a rule allows them. Kits add to existing rules. Every process in the sandbox shares that access.</p>
+        {{network}}
       </div>
     </section>
     <section>

@@ -227,3 +227,15 @@ header{border-bottom:1px solid var(--line)}
 }
 #agy a{display:inline;margin:0}
 #connect-agy pre{margin:1rem 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);padding:1rem}
+
+.directory{padding-block:3rem 5rem;border-top:1px solid var(--line)}
+.directory h3{margin:2rem 0 1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem}
+.cards article{display:flex;flex-direction:column;gap:1rem;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;overflow-wrap:anywhere}
+.cards h4{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:1.25rem}
+.cards small,.cards p{color:var(--muted);font-weight:400}
+.cards a{font-size:.92rem;margin-right:.65rem}
+.routes{margin-top:auto;display:flex;flex-wrap:wrap;gap:.45rem}
+.routes a{background:var(--panel);color:var(--accent);border-radius:99px;padding:.4rem .8rem;text-decoration:none;margin:0}
+.routes a:hover{text-decoration:underline}
+body:not(.interactive) .routes{display:none}

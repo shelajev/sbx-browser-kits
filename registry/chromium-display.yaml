@@ -1,0 +1,5 @@
+kind: browser
+title: Chromium
+version: 2.2.5
+digest: sha256:d6cd007895e3b8e99119cb33236876872c118d5a7e62280367a919931138e7bf
+access: no destinations on its own.

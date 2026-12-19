@@ -1,0 +1,15 @@
+kind: app
+title: Sessionize
+version: 0.1.3
+digest: sha256:d338fc62c5ad76f261d2a05160f598759c1a8194bfb0cc2414b66483259432ac
+access: sessionize.com and cdn.sessionize.com. Other sign-in providers may need more hosts.
+address: https://sessionize.com/login
+task: Review saved talks and adapt a proposal.
+terms: speaker bio profile submission conference abstract cfp presentations writing
+manual: Paste a talk abstract in the terminal and ask for a shorter version. You decide what to submit.
+prompt: Which of my saved talks appear on my public profile? Flag duplicate titles and leave Sessionize unchanged.
+emailLabel: Classic Login
+modes: [shared, manual]
+logins:
+  email: sessionize-review
+  google-signin: sessionize-review-google

@@ -1,48 +1,54 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const query = byId('query'), login = byId('login'), mode = byId('mode'), agent = byId('agent');
-let selected = 'sessionize', requestedMode = 'shared', requestedLogin = 'email';
-const preferredAgent = new URLSearchParams(location.search).get('agent');
-if (Object.hasOwn(agents, preferredAgent)) agent.value = preferredAgent;
+const {kits,agents,modes,recipes} = globalThis.catalog;
+const apps = new Map(kits.filter(k=>k.kind==='app').map(k=>[k.id,k]));
+const params = new URLSearchParams(location.search);
+const provider = id => kits.find(k=>k.id===id);
+function options(control,entries,preferred) {
+  control.replaceChildren(...entries.map(([value,label])=>new Option(label,value)));
+  control.disabled = entries.length===1;
+  if (entries.some(([v])=>v===preferred)) control.value=preferred;
+}
+options(agent,Object.entries(agents),params.get('agent'));
+let selected;
 const choices = new Map();
-for (const [id,app] of Object.entries(apps)) {
+for (const [id,app] of apps) {
   const button = document.createElement('button');
   const icon = document.createElement('img');
-  icon.src = 'assets/' + id + '.svg';
+  icon.src = 'assets/' + app.icon + '.svg';
   icon.alt = '';
   button.append(icon,app.title);
-  button.onclick = () => {selectApp(id); update();};
+  button.onclick = () => {if (selected!==id) {selectApp(id); update();}};
   byId('choices').append(button);
   choices.set(id,button);
 }
-function selectApp(id) {
-  if (selected !== id && id === 'devto') {
-    requestedMode = 'manual';
-    requestedLogin = 'github';
-  }
+function selectApp(id,preferred) {
   selected = id;
+  const app = apps.get(id);
+  if (!app) return;
+  options(login,Object.keys(app.logins).map(p=>[p,provider(p)?.title || app.emailLabel || 'Email and password']),preferred);
+  options(mode,app.modes.map(m=>[m,modes[m]]));
 }
+selectApp(apps.has(params.get('app'))?params.get('app'):apps.keys().next().value,params.get('login'));
 let current, copyTimer;
 function update() {
-  const app = apps[selected];
+  const app = apps.get(selected);
   if (!app) return;
   for (const [id,b] of choices) b.setAttribute('aria-pressed',String(selected===id));
-  current = recipe(selected,agent.value,requestedLogin,requestedMode);
+  current = recipes[[selected,login.value,mode.value,agent.value].join('/')];
   byId('agy').hidden = agent.value !== 'antigravity';
   byId('connect-agy').hidden = !current.register;
   byId('register-agy').textContent = current.register;
   byId('restart-agy').textContent = 'sbx run --name ' + current.name;
-  const linked = selected === 'linkedin';
-  mode.disabled = linked;
-  mode.value = current.manual ? 'manual' : 'shared';
-  login.disabled = !app.email;
-  login.options[0].textContent = app.email || 'Email';
-  if (app.github && login.options.length === 2) login.add(new Option('GitHub','github'));
-  if (!app.github && login.options.length > 2) login.remove(2);
-  login.value = current.google ? 'google' : current.github ? 'github' : 'email';
-  byId('github-source').hidden = !current.github;
-  byId('google-source').hidden = !current.google;
-  byId('dev-login').hidden = selected !== 'devto';
+  const source = byId('provider-source'), kit = provider(login.value);
+  source.hidden = !kit;
+  if (kit) {
+    source.href = kit.source;
+    source.textContent = kit.title+' sign-in kit ↗';
+  }
+  byId('hint').hidden = !app.hint;
+  byId('hint').textContent = app.hint || '';
   byId('app-name').textContent = app.title;
   byId('app-task').textContent = app.task;
   byId('permission').textContent = current.permission;
@@ -54,10 +60,11 @@ function update() {
   byId('prompt').hidden = current.manual;
   byId('prompt').textContent = current.manual ? '' : app.prompt;
   byId('resume').textContent = 'sbx run --name ' + current.name;
-  byId('source').href = 'https://github.com/shelajev/' + app.source + '-sbx-kit';
+  byId('source').href = app.source;
 }
 function filter() {
-  const matches = searchApps(query.value);
+  const words = query.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const matches = [...apps.keys()].filter(id=>words.every(w=>apps.get(id).search.includes(w)));
   for (const [id,b] of choices) b.hidden = !matches.includes(id);
   if (!matches.includes(selected)) selectApp(matches[0]);
   byId('matches').textContent = matches.length + (matches.length===1 ? ' kit' : ' kits');
@@ -69,8 +76,7 @@ function filter() {
 byId('reset').onclick = () => {query.value='';filter();query.focus();};
 query.oninput=filter;
 agent.onchange=update;
-mode.onchange=()=>{requestedMode=mode.value;update();};
-login.onchange=()=>{requestedLogin=login.value;update();};
+mode.onchange=login.onchange=update;
 byId('copy').onclick=async () => {
   const cmd=current.command;
   try {
