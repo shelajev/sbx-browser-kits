@@ -18,7 +18,8 @@ for (const app of apps) {
   if (!existsSync('assets/'+app.icon+'.svg')) throw Error('Missing icon for '+app.id);
   app.search = [app.title,app.task,app.terms,'chromium',...app.modes,app.prompt?'agent automation':'',
     ...logins,...logins.map(p=>label(app,p))].join(' ').toLowerCase();
-  for (const p of logins) for (const mode of app.modes) {
+  const orderedModes = Object.keys(modes).filter(id=>app.modes.includes(id));
+  for (const p of logins) for (const mode of orderedModes) {
     const row = recipes[[app.id,p,mode,'codex'].join('/')];
     fallback.push('<details><summary>'+escape([app.title,label(app,p),modes[mode]].join(' · '))+
       '</summary><p>'+escape(row.permission)+'</p><pre><code>'+escape(row.command)+'</code></pre>'+
