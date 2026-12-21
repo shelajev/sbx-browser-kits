@@ -54,8 +54,10 @@ for (const path of ['prepare.js','app.js','assets','site.css','picker.js','picke
   cpSync(path,'_site/'+path,{recursive:true});
 const write = (file,data)=>writeFileSync('_site/'+file,data);
 const cssVersion = createHash('sha256').update(readFileSync('site.css')).digest('hex').slice(0,12);
+const marketVersion = createHash('sha256').update(readFileSync('app.js')).update(JSON.stringify(catalog)).digest('hex').slice(0,12);
 function render(file,slots={},source='templates/'+file) {
-  let html = readFileSync(source,'utf8').replace('href="site.css"', 'href="site.css?v='+cssVersion+'"');
+  let html = readFileSync(source,'utf8').replace('href="site.css"', 'href="site.css?v='+cssVersion+'"')
+    .replace(/src="(app|kits)\.js"/g, 'src="$1.js?v='+marketVersion+'"');
   for (const [slot,value] of Object.entries(slots)) {
     const key = '{{'+slot+'}}';
     if (!html.includes(key)) throw Error('Missing '+key);

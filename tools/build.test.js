@@ -7,7 +7,7 @@ import {compile,readRegistry} from './registry.js';
 
 test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   const read = file=>readFileSync('_site/'+file,'utf8');
-  const {kits,recipes} = compile(readRegistry());
+  const {kits,recipes,modes} = compile(readRegistry());
   execFileSync(process.execPath,['tools/build.js']);
   const market = read('marketplace.html');
   const tutorial = read('build.html');
@@ -27,6 +27,8 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   assert(market.indexOf('id="copy"') < market.indexOf('id="setup"'));
   const security = read('security.html');
   const guide = read('automation.html');
+  assert.deepEqual([...market.matchAll(/type="radio" name="mode" value="([a-z]+)"/g)].map(m=>m[1]),Object.keys(modes));
+  assert(market.includes('id="reuse-row"') && guide.includes('id="switch"'));
   assert.match(read('index.html'), /class="hero-links">\s*<a[^>]+href="marketplace.html"/);
   for (const page of [market,security,read('index.html')]) assert(page.includes('href="automation.html"'));
   const browser = kits.find(k=>k.kind==='browser');

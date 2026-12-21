@@ -22,10 +22,27 @@
     <div class="controls">
       <label>Agent<select id="agent"></select></label>
       <label>Sign in with<select id="login"></select></label>
-      <label>Browser mode<select id="mode" aria-describedby="permission"></select></label>
     </div>
+    <div class="mode-heading"><span id="mode-title">Browser mode</span><a href="automation.html">Compare modes</a></div>
+    <fieldset id="mode" aria-labelledby="mode-title" aria-describedby="permission">
+      <label>
+        <input type="radio" name="mode" value="manual">
+        <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="4" width="40" height="29" rx="4"/><path d="M3 12h40M8 8h1m4 0h1"/><path class="pointer" d="M19 16l5 22 4-9 10-2z"/></svg>
+        <span><strong>Manual</strong>You browse. Agent browser tools are off.</span>
+      </label>
+      <label>
+        <input type="radio" name="mode" value="shared">
+        <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="4" width="40" height="29" rx="4"/><path d="M3 12h40M8 8h1m4 0h1"/><path fill="#9ddae6" d="M10 15l4 17 3-7 8-2z"/><path class="pointer" d="M41 19l-4 18-3-7-8-2z"/></svg>
+        <span><strong>Shared</strong>You and your agent use the same visible window.</span>
+      </label>
+      <label>
+        <input type="radio" name="mode" value="advanced">
+        <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="12" y="3" width="33" height="25" rx="4" stroke-dasharray="3 4"/><rect x="3" y="11" width="33" height="25" rx="4" fill="var(--panel)"/><path d="M3 18h33M8 14.5h1m4 0h1"/><path class="pointer" d="M15 21l4 17 3-7 8-2z"/></svg>
+        <span><strong>Advanced</strong>Starts hidden. Show or hide the window while your agent works.</span>
+      </label>
+    </fieldset>
     <div class="output">
-      <p id="permission"><span id="mode-note"></span> <a href="automation.html">Compare modes</a></p>
+      <p id="permission"></p>
       <p hidden id="agy">Antigravity can run tools without asking for approval.</p>
       <label id="reuse-row" hidden><input type="checkbox" id="reuse" autocomplete="off"> Switch my existing Shared sandbox <code id="shared-name"></code> to Advanced</label>
       <p id="restart-warning" hidden>Pause the agent and save your work. This restarts Chromium and closes open tabs. Your profile stays in place. <a href="automation.html#switch">How to switch back</a></p>

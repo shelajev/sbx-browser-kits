@@ -224,7 +224,7 @@ body:not(.interactive) .routes{display:none}
 #choices button{padding:.68rem .95rem;text-align:left;line-height:1.15;min-height:46px}
 #choices button[aria-pressed=true]{background:var(--panel);color:var(--accent);border-color:var(--accent)}
 #choices button[aria-pressed=true]::after{content:"✓";margin-left:auto}
-.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0 .75rem}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0 .75rem}
 .controls label{font-size:.92rem;font-weight:600;min-width:0}
 .controls select{display:block;width:100%;margin-top:.35rem;border:1px solid var(--line);border-radius:6px;padding:.7rem;font-size:1rem;background:var(--panel);font-weight:400;min-height:46px}
 .controls select:disabled{opacity:1;appearance:none;cursor:default;color:var(--muted)}
@@ -343,4 +343,22 @@ nav a[aria-current]{color:var(--accent)}
 }
 @media(max-width:370px){
   .controls label{grid-template-columns:1fr;gap:.25rem}
+}
+.mode-heading{display:flex;align-items:baseline;justify-content:space-between;font-size:.92rem;font-weight:600;margin:1rem 0 .35rem}
+.mode-heading a{color:var(--accent)}
+#mode{min-width:0;border:0;padding:0;display:flex;gap:.65rem;margin-bottom:.75rem}
+#mode label{flex:1;cursor:pointer;display:flex;align-items:center;gap:.8rem;border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem;color:var(--muted);font-size:.92rem;line-height:1.35}
+#mode strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:.13rem}
+#mode svg{width:2.7rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#mode .pointer{fill:currentColor;stroke:var(--surface)}
+#mode input{order:1;flex:none;accent-color:var(--accent);height:1rem;width:1rem;margin:0 0 0 auto}
+#mode label:hover{border-color:var(--muted)}
+#mode label:has(:checked){background:var(--panel);border-color:var(--accent)}
+#mode label:has(:checked) :is(strong,svg){color:var(--accent)}
+#mode label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:950px){
+  #mode{flex-direction:column;gap:.4rem}
+  #mode label{padding:.52rem .7rem;font-size:.88rem}
+  #mode svg{width:2.1rem}
+  #mode strong{font-size:.94rem;margin:0}
 }

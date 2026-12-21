@@ -4,6 +4,7 @@ const login = byId('login'), mode = byId('mode'), agent = byId('agent');
 const {kits,agents,modes,recipes} = globalThis.catalog;
 const apps = new Map(kits.filter(k=>k.kind==='app').map(k=>[k.id,k]));
 const params = new URLSearchParams(location.search);
+const radios = [...mode.querySelectorAll('input')];
 const provider = id => kits.find(k=>k.id===id);
 function options(control,entries,preferred) {
   control.replaceChildren(...entries.map(([value,label])=>new Option(label,value)));
@@ -23,22 +24,26 @@ for (const [id,app] of apps) {
   byId('choices').append(button);
   choices.set(id,button);
 }
-function selectApp(id,preferred) {
+function selectApp(id,preferred,preferredMode) {
   selected = id;
   const app = apps.get(id);
   if (!app) return;
   options(login,Object.keys(app.logins).map(p=>[p,provider(p)?.title || app.emailLabel || 'Email and password']),preferred);
-  options(mode,Object.entries(modes).filter(([id])=>app.modes.includes(id)),app.modes[0]);
+  const active = app.modes.includes(preferredMode) ? preferredMode : app.modes[0];
+  for (const radio of radios) {
+    radio.disabled = radio.parentElement.hidden = !app.modes.includes(radio.value);
+    radio.checked = radio.value === active;
+  }
 }
-selectApp(apps.has(params.get('app'))?params.get('app'):apps.keys().next().value,params.get('login'));
-if (apps.get(selected).modes.includes(params.get('mode'))) mode.value=params.get('mode');
+selectApp(apps.has(params.get('app'))?params.get('app'):apps.keys().next().value,params.get('login'),params.get('mode'));
 let current, copyTimer;
 const reuse = byId('reuse');
 function update(event) {
   const app = apps.get(selected);
   if (!app) return;
   for (const [id,b] of choices) b.setAttribute('aria-pressed',String(selected===id));
-  current = recipes[[selected,login.value,mode.value,agent.value].join('/')];
+  const active = radios.find(radio=>radio.checked).value;
+  current = recipes[[selected,login.value,active,agent.value].join('/')];
   if (!current.reuse || event?.target !== reuse) reuse.checked = false;
   byId('reuse-row').hidden = !current.reuse;
   byId('shared-name').textContent = current.reuse?.name || '';
@@ -60,19 +65,16 @@ function update(event) {
   byId('app-name').textContent = reuse.checked ? 'Restart Chromium in '+current.name : app.title;
   byId('app-task').textContent = app.task;
   byId('access').textContent = current.permission;
-  byId('mode-note').textContent = ({
-    advanced: 'Chromium starts hidden. Your agent can act as you in signed-in tabs.',
-    shared: 'You and your agent can both act in signed-in tabs.',
-    manual: 'You control Chromium. Your agent still has shell access to the profile.'
-  })[mode.value] + (login.value==='github-signin' ? ' All sandbox processes can reach GitHub.' : '') + ' ';
-  const state = new URLSearchParams({app:selected,login:login.value,agent:agent.value,mode:mode.value});
+  byId('permission').textContent = (current.manual ? 'Your agent still has shell access to the profile.' :
+    'Your agent can act as you in signed-in tabs.') + (login.value==='github-signin' ? ' All sandbox processes can reach GitHub.' : '');
+  const state = new URLSearchParams({app:selected,login:login.value,agent:agent.value,mode:active});
   byId('share').href = 'marketplace.html?' + state;
   byId('share').textContent = 'Copy kit link';
   byId('prepare').href = 'prepare.html?' + state;
   if (location.protocol !== 'file:') history.replaceState(null,'','?'+state);
   byId('command').textContent = current.command;
   byId('copy').textContent = 'Copy command';
-  byId('selection').textContent = [app.title, agents[agent.value], login.selectedOptions[0].textContent, mode.selectedOptions[0].textContent,current.name].join(', ');
+  byId('selection').textContent = [app.title, agents[agent.value], login.selectedOptions[0].textContent, modes[active],current.name].join(', ');
   byId('show-browser').hidden = !current.show;
   byId('show-command').textContent = current.show;
   byId('open-app').textContent = app.address;
