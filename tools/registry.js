@@ -61,7 +61,12 @@ function recipe(browser,app,provider,base,agent,mode) {
   const manual = mode==='manual';
   const advanced = mode==='advanced';
   const single = app.modes.length===1;
-  const name = base + (agent==='codex'?'':'-'+agent) + (advanced?'-advanced':manual && !single?'-manual':'');
+  const sharedName = base + (agent==='codex'?'':'-'+agent);
+  const name = sharedName + (advanced?'-advanced':manual && !single?'-manual':'');
+  const reuse = advanced ? {
+    name:sharedName, register:'', show:'sbx exec '+sharedName+' sbx-chrome show',
+    command:`sbx exec ${sharedName} sh -c '/opt/sbx-chromium/bin/sbx-automation advanced && sbx-chrome restart'`
+  } : undefined;
   const workload = agent==='antigravity'?'sbx/antigravity:1.6.0':agent;
   const register = agent==='antigravity' && !manual
     ? 'sbx exec '+name+' agy mcp add chrome-devtools /opt/sbx-chromium/bin/sbx-browser-mcp' : '';
@@ -77,7 +82,7 @@ function recipe(browser,app,provider,base,agent,mode) {
       'Browser tools are off. You browse with a separate profile. The agent still has shell access to files in the sandbox, including that profile.'
     : 'Your agent can read and act in these tabs with your account permissions. ' +
       (advanced ? 'Chromium starts hidden. Your agent can keep working when you close the outer window.' : 'You can use the same window yourself.');
-  return {name,register,show,manual,permission:permission+(provider?.notice?' '+provider.notice:''),
+  return {name,register,show,manual,reuse,permission:permission+(provider?.notice?' '+provider.notice:''),
     command:lines.join(' '+String.fromCharCode(92)+'\n')};
 }
 

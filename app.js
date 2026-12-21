@@ -33,11 +33,18 @@ function selectApp(id,preferred) {
 selectApp(apps.has(params.get('app'))?params.get('app'):apps.keys().next().value,params.get('login'));
 if (apps.get(selected).modes.includes(params.get('mode'))) mode.value=params.get('mode');
 let current, copyTimer;
-function update() {
+const reuse = byId('reuse');
+function update(event) {
   const app = apps.get(selected);
   if (!app) return;
   for (const [id,b] of choices) b.setAttribute('aria-pressed',String(selected===id));
   current = recipes[[selected,login.value,mode.value,agent.value].join('/')];
+  if (!current.reuse || event?.target !== reuse) reuse.checked = false;
+  byId('reuse-row').hidden = !current.reuse;
+  byId('shared-name').textContent = current.reuse?.name || '';
+  byId('restart-warning').hidden = !reuse.checked;
+  byId('folder-note').hidden = reuse.checked;
+  if (reuse.checked) current = {...current, ...current.reuse};
   byId('agy').hidden = agent.value !== 'antigravity';
   byId('connect-agy').hidden = !current.register;
   byId('register-agy').textContent = current.register;
@@ -50,7 +57,7 @@ function update() {
   }
   byId('hint').hidden = !app.hint;
   byId('hint').textContent = app.hint || '';
-  byId('app-name').textContent = app.title;
+  byId('app-name').textContent = reuse.checked ? 'Restart Chromium in '+current.name : app.title;
   byId('app-task').textContent = app.task;
   byId('access').textContent = current.permission;
   byId('mode-note').textContent = ({
@@ -65,7 +72,7 @@ function update() {
   if (location.protocol !== 'file:') history.replaceState(null,'','?'+state);
   byId('command').textContent = current.command;
   byId('copy').textContent = 'Copy command';
-  byId('selection').textContent = [app.title, agents[agent.value], login.selectedOptions[0].textContent, mode.selectedOptions[0].textContent].join(', ');
+  byId('selection').textContent = [app.title, agents[agent.value], login.selectedOptions[0].textContent, mode.selectedOptions[0].textContent,current.name].join(', ');
   byId('show-browser').hidden = !current.show;
   byId('show-command').textContent = current.show;
   byId('open-app').textContent = app.address;
@@ -83,7 +90,7 @@ byId('share').onclick=async event=>{
     window.prompt('Copy this kit link',shareUrl);
   }
 };
-agent.onchange=update;
+reuse.onchange=agent.onchange=update;
 mode.onchange=login.onchange=update;
 byId('copy').onclick=async () => {
   const cmd=current.command;

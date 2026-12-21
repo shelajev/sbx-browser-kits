@@ -27,11 +27,13 @@
     <div class="output">
       <p id="permission"><span id="mode-note"></span> <a href="automation.html">Compare modes</a></p>
       <p hidden id="agy">Antigravity can run tools without asking for approval.</p>
+      <label id="reuse-row" hidden><input type="checkbox" id="reuse" autocomplete="off"> Switch my existing Shared sandbox <code id="shared-name"></code> to Advanced</label>
+      <p id="restart-warning" hidden>Pause the agent and save your work. This restarts Chromium and closes open tabs. Your profile stays in place. <a href="automation.html#switch">How to switch back</a></p>
       <div class="terminal">
         <div><span id="app-name"></span><button id="copy">Copy command</button></div>
         <pre><code id="command"></code></pre>
       </div>
-      <p class="hint">Run in an empty folder. The sandbox can read and write its contents. Use a new name to change settings.</p>
+      <p class="hint" id="folder-note">Run in an empty folder. The sandbox can read and write its contents.</p>
       <p id="selection" class="sr" role="status"></p>
       <details id="setup"><summary>Permissions and kit sources</summary>
         <p id="access"></p>
@@ -47,12 +49,12 @@
         <p>Quit Antigravity, then restart it with <code id="restart-agy"></code> to load the browser tools.</p>
       </div>
       <div hidden id="show-browser">
-        <h3>Show Chromium to sign in</h3>
+        <h3>Show Chromium</h3>
         <p>Advanced mode starts hidden. Run this in another terminal on your computer.</p>
         <pre><code id="show-command"></code></pre>
       </div>
       <p id="hint" hidden></p>
-      <p>Open <strong id="open-app"></strong> in sandbox Chromium and sign in yourself.</p>
+      <p>Open <strong id="open-app"></strong> in sandbox Chromium and sign in yourself if needed.</p>
       <p>To reopen this sandbox with the same settings, run <code id="resume"></code>.</p>
     </div>
   </div>

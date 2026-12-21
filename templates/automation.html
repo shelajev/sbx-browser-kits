@@ -15,7 +15,7 @@
 <h1>Who controls<br>the browser?</h1>
 <p class="lede">I want to see the browser when I sign in. I want to see it again when something looks odd. In between, I'd like my screen back.</p>
 <p>The Chromium kit has three modes. Share a window with your agent, browse on your own, or let the agent work with the window hidden.</p>
-<div class="jump"><a href="#shared">01 Shared</a><a href="#off">02 Off</a><a href="#advanced">03 Advanced</a></div>
+<div class="jump"><a href="#shared">01 Shared</a><a href="#off">02 Off</a><a href="#advanced">03 Advanced</a><a href="#switch">Switch modes</a></div>
 <section id="shared">
 <small>01 / automation=agent</small>
 <h2>Share a window</h2>
@@ -23,7 +23,7 @@
 <p>In Shared mode you can just say, "Look at the table I have open." You and the agent are looking at the same tab, filters and all.</p>
 <figure><img src="assets/shared-mode.svg" alt="A person and an agent point to the same chart in a single Chromium window." width="800" height="336"><figcaption>One sandbox profile, one set of tabs. Your everyday browser stays separate.</figcaption></figure>
 <p>Shared is the Chromium kit's default. Its command-line name is <code>agent</code>. Chrome DevTools MCP gives the agent browser tools, including the ability to click and type with your signed-in permissions. Handle sign-in yourself and give the agent a turn once you're ready.</p>
-<p>These examples use the <code>sbx</code> command from <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> on macOS with the <code>--display</code> flag. Start in an empty directory, as SBX can mount the current folder. Pick a fresh name for each mode. The first command starts Codex in your terminal and opens Chromium on your desktop.</p>
+<p>These examples use the <code>sbx</code> command from <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> on macOS with the <code>--display</code> flag. Start in an empty directory, as SBX can mount the current folder. The examples use separate sandboxes. If you already use Shared, <a href="#switch">switch in place</a> to keep your profile. The first command starts Codex in your terminal and opens Chromium on your desktop.</p>
 <pre><code>sbx run codex --name shared-browser --display \
   --kit docker.io/olegselajev241/sbx-chromium-display:{{browserVersion}} \
   --kit-arg automation=agent</code></pre>
@@ -63,6 +63,20 @@ sbx exec quiet-browser sbx-chrome hide
 sbx exec quiet-browser sbx-chrome display-status</code></pre>
 <p>The status reads <code>attached</code> or <code>hidden</code>. Showing the window brings you back to the same session, including any changes the agent made while it was hidden. To end the live session, stop the sandbox with <code>sbx stop quiet-browser</code>.</p>
 <p>The detachable display is experimental and tested on macOS. It shows one window at a time, switching to a sign-in popup when one opens. See the <a href="security.html#access">access and security notes</a> before sharing a signed-in session.</p>
+</section>
+<section id="switch"><h2>Switch modes and keep your profile</h2>
+<p>Already signed in with Shared? You can restart Chromium in the same sandbox. The bridge is already installed. Chromium keeps its profile, including saved cookies. Sites can still ask you to sign in again.</p>
+<p>In the <a href="marketplace.html">marketplace</a>, choose the same app, agent and sign-in method. Select Advanced and check the box to switch your existing Shared sandbox. Check the name before you copy the command.</p>
+<p>Or use the commands below from your Mac. Replace <code>shared-browser</code> with your sandbox name from <code>sbx ls</code>. These steps assume a Shared sandbox created with <code>--display</code>. Pause your agent and save your work first. Restarting closes open tabs.</p>
+<h3>From Shared to Advanced</h3>
+<pre><code>sbx exec shared-browser sh -c '/opt/sbx-chromium/bin/sbx-automation advanced &amp;&amp; sbx-chrome restart'</code></pre>
+<p>Chromium starts hidden. Show it and reopen your site to check the session.</p>
+<pre><code>sbx exec shared-browser sbx-chrome show</code></pre>
+<p>To hide it again, press the red button on the outer Mac window. You can show and hide Chromium as often as you like without restarting it.</p>
+<h3>Back to Shared</h3>
+<p>If you want the original direct display again, save your work and restart Chromium in Shared mode.</p>
+<pre><code>sbx exec shared-browser sh -c '/opt/sbx-chromium/bin/sbx-automation agent &amp;&amp; sbx-chrome restart'</code></pre>
+<p>The setting survives a sandbox restart. Keep using the original sandbox name. For Manual browsing, create a separate sandbox so the kit can set up the browser without agent tools.</p>
 <a class="action" href="marketplace.html">Browse the marketplace <span aria-hidden="true">→</span></a>
 </section></article>
 </main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

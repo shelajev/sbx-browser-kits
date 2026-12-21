@@ -316,3 +316,31 @@ nav a[aria-current]{color:var(--accent)}
  .handbook pre button{position:static;order:-1;margin-left:auto}
  .handbook pre code{width:100%}
 }
+
+#reuse-row{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;margin:0 0 1rem;cursor:pointer;font-size:.95rem}
+#reuse{accent-color:var(--accent);width:1.1rem;height:1.1rem;margin:0 .25rem 0 0}
+#restart-warning{margin-bottom:1rem}
+#restart-warning a{color:var(--accent)}
+.controls select:enabled{
+  appearance:none;padding-inline-end:2.45rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c3cbcd' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-position:right .9rem center;background-repeat:no-repeat;background-size:1rem
+}
+.controls select:enabled:hover{border-color:var(--muted)}
+.controls select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@supports (appearance:base-select){
+  @media (pointer:fine){
+    .controls select:enabled,.controls select:enabled::picker(select){appearance:base-select}
+    .controls select::picker-icon{display:none}
+    .controls select::picker(select){margin-block:.35rem;padding:.3rem;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);box-shadow:0 10px 24px #0005;font:400 1rem/1.4 Body,sans-serif}
+    .controls option{padding:.65rem .75rem;gap:.65rem;border-radius:5px}
+    .controls option:checked{color:var(--accent)}
+    .controls option:is(:hover,:focus-visible){background:var(--line)}
+  }
+}
+@media (forced-colors:active){
+  .controls select:enabled{appearance:auto;background-image:none;padding-inline-end:.5rem}
+}
+@media(max-width:370px){
+  .controls label{grid-template-columns:1fr;gap:.25rem}
+}

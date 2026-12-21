@@ -25,6 +25,22 @@ test('each declared route generates a command for every agent',()=>{
   assert.equal(count,Object.keys(recipes).length);
 });
 
+test('only Advanced offers a restart in the matching Shared sandbox',()=>{
+  const {recipes} = compile(readRegistry());
+  for (const [key,row] of Object.entries(recipes)) {
+    const [app,login,mode,agent] = key.split('/');
+    if (mode !== 'advanced') {
+      assert.equal(row.reuse,undefined);
+      continue;
+    }
+    const {name} = recipes[[app,login,'shared',agent].join('/')];
+    assert.notEqual(name,row.name);
+    assert.equal(row.reuse.name,name);
+    assert.equal(row.reuse.command,`sbx exec ${name} sh -c '/opt/sbx-chromium/bin/sbx-automation advanced && sbx-chrome restart'`);
+    assert.equal(row.reuse.show,`sbx exec ${name} sbx-chrome show`);
+  }
+});
+
 test('preserve supported sign-ins and permissions',()=>{
   const {recipes:r} = compile(readRegistry());
   assert.equal(r['devto/github-signin/manual/codex'].name,'devto-github-manual');
