@@ -362,3 +362,12 @@ nav a[aria-current]{color:var(--accent)}
   #mode svg{width:2.1rem}
   #mode strong{font-size:.94rem;margin:0}
 }
+
+#builder{border-top:1px solid var(--line);margin-top:1.45rem;padding-top:1.15rem}
+#config-title{font-size:clamp(1.35rem,2vw,1.65rem);letter-spacing:-.035em}
+#builder .controls{margin-top:.8rem}
+#builder .discovery{border:0;padding:0;margin-top:.5rem}
+@media(max-width:440px){
+  header nav{justify-content:flex-start;column-gap:1rem;row-gap:0}
+  header nav a{padding-block:.4rem}
+}

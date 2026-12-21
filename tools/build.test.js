@@ -25,7 +25,10 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   assert.match(prep,/sbx run --help[\s\S]*platform.allowExperimentalFeatures[\s\S]*clipboard.textPaste/);
   assert(market.includes('id="copy"') && market.includes('id="setup"'));
   assert(market.indexOf('id="copy"') < market.indexOf('id="setup"'));
-  const security = read('security.html');
+  const security = read('faq.html');
+  assert.equal(read('security.html'),security);
+  assert.match(security, /id="display"[\s\S]*id="access"[\s\S]*id="network"/);
+  assert.match(market, /id="choices"[\s\S]*id="config-app"[\s\S]*id="agent"/);
   const guide = read('automation.html');
   assert.deepEqual([...market.matchAll(/type="radio" name="mode" value="([a-z]+)"/g)].map(m=>m[1]),Object.keys(modes));
   assert(market.includes('id="reuse-row"') && guide.includes('id="switch"'));
@@ -51,6 +54,8 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   assert.equal(market.match(/<code>sbx run codex /g).length,commands.length);
   for (const [,id] of read('app.js').matchAll(/byId\('([^']+)'\)/g)) assert(market.includes('id="'+id+'"'),id);
   for (const page of [market,security,read('index.html'),guide,prep,tutorial]) {
+    const nav = page.match(/<nav aria-label="Main">(.*?)<\/nav>/)[1];
+    assert(nav.includes('href="prepare.html"') && nav.includes('href="faq.html"'));
     assert.match(page,/href="site\.css\?v=[0-9a-f]{12}"/);
     for (const [,path] of page.matchAll(/(?:src|href)="([^"?#]+)/g))
       if (!path.includes(':')) assert(existsSync('_site/'+path),path);

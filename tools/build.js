@@ -69,7 +69,9 @@ render('index.html',{},'index.html');
 render('marketplace.html',{directory,fallback:'<noscript><section class="wrap fallback"><h2>Codex quickstarts</h2>'+
   '<p>Run from an empty folder with Docker Sandboxes and Display enabled. Review the kit sources below first.</p>'+
   fallback.join('\n')+'</section></noscript>'});
-render('security.html',{network});
+render('faq.html',{network});
+// Preserve bookmarked sections and previously published links.
+cpSync('_site/faq.html','_site/security.html');
 render('prepare.html');
 render('build.html',{
   browserVersion:kits.find(k=>k.kind==='browser').version,

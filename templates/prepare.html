@@ -8,14 +8,14 @@
 <body class="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
-<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a aria-current="page" href="prepare.html">Setup</a></nav></header>
+<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a aria-current="page" href="prepare.html">Set up sbx</a><a href="index.html#story">How it works</a><a href="build.html">Build a kit</a><a href="faq.html">FAQ</a></nav></header>
 <main id="main"><article class="prep">
 <h1>Set up sbx</h1>
 <p>Install <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> and open Terminal on your Mac. We tested these steps with sbx 0.56. You’ll need an account for your agent and the app you want to open.</p>
 <section id="display"><h2>Check for Display</h2>
 <pre><code>sbx run --help</code></pre>
 <p>Look for <code>--display</code>. If it’s listed, you’re ready. Each marketplace command includes the flag when it creates a sandbox.</p>
-<details><summary>I don’t see --display</summary>
+<details><summary>I don’t see --display. How do I enable experimental features?</summary>
 <p>If your build supports Display, you can enable experimental features on this Mac. This changes settings across sbx.</p>
 <pre><code>sbx settings set platform.allowExperimentalFeatures true
 sbx settings set feature.sandbox-display true
@@ -25,7 +25,7 @@ sbx run --help</code></pre>
 <p>By default, the sandbox can read and write your current folder. Create a new one for this kit.</p>
 <pre><code>mkdir -p ~/sbx-kits &amp;&amp;
   work=$(mktemp -d ~/sbx-kits/work.XXXXXX) &amp;&amp; cd "$work"</code></pre>
-<p>Paste the marketplace command here. If you change kits or browser modes, choose a fresh <code>--name</code>. Reusing a name can reopen an existing sandbox with its original settings.</p>
+<p>Paste the marketplace command here. Use a fresh <code>--name</code> for a different kit. Already using Shared? <a href="automation.html#switch">Switch to Advanced in the same sandbox</a> to keep your browser profile.</p>
 </section>
 <section id="clipboard"><h2>Paste into Chromium <span>Optional</span></h2>
 <p>Copy command works with clipboard sharing off. You only need this setting to paste text from your Mac into the sandbox window.</p>
@@ -38,6 +38,6 @@ sbx settings get clipboard.textCopy</code></pre>
 <p>If paste was off, restore that setting when you finish.</p>
 <pre><code>sbx settings set clipboard.textPaste false</code></pre></details>
 </section>
-<section><h2>Start your kit</h2><p>Review the <a href="security.html">kit sources and access rules</a> before running a community kit. Sign in to your agent in Terminal if prompted. Enter app credentials yourself in sandbox Chromium.</p>
+<section><h2>Start your kit</h2><p>Review the <a href="faq.html#network">kit sources and access rules</a> before running a community kit. Sign in to your agent in Terminal if prompted. Enter app credentials yourself in sandbox Chromium.</p>
 <a class="action" id="return-kit" href="marketplace.html">Find a kit →</a></section>
-</article></main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</article></main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="faq.html">FAQ</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

@@ -8,13 +8,14 @@
 <body class="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
-<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="build.html">Build a kit</a></nav></header>
+<nav aria-label="Main"><a aria-current="page" href="marketplace.html">Find a kit</a><a id="nav-prepare" href="prepare.html">Set up sbx</a><a href="index.html#story">How it works</a><a href="build.html">Build a kit</a><a href="faq.html">FAQ</a></nav></header>
 <main id="main">
 <div id="catalog"><section class="market wrap" aria-labelledby="market-title">
   <div class="topline"><h1 id="market-title">Find a kit</h1><a class="directory-jump" href="#directory">All kits ↓</a><a id="prepare" href="prepare.html">First time? Set up sbx →</a></div>
   <p class="intro">Pick an app for your agent to use in a separate Chromium profile. Copy a kit link to open on your Mac.</p>
   <div id="choices" role="group" aria-label="Applications"></div>
   <div id="builder">
+    <h2 id="config-title">Configure <span id="config-app"></span></h2>
     <div class="discovery">
       <p id="app-task" aria-live="polite"></p>
       <a id="share" aria-live="polite" href="marketplace.html">Copy kit link</a>
@@ -56,7 +57,7 @@
         <p id="access"></p>
         <p><a id="source">App kit ↗</a> <a hidden id="provider-source"></a>
         <a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a>
-        <a href="security.html">Security</a></p>
+        <a href="faq.html#access">Browser access FAQ</a></p>
       </details>
       <h2>After launch</h2>
       <div hidden id="connect-agy">
@@ -79,4 +80,4 @@
 <noscript><p class="wrap"><a href="prepare.html">Set up sbx</a></p></noscript>{{fallback}}
 <div class="wrap build-link"><span>Can't find your app?</span> <a href="build.html">Build your own kit →</a></div>
 {{directory}}</div>
-</main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="faq.html">FAQ</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

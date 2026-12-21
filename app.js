@@ -63,6 +63,7 @@ function update(event) {
   byId('hint').hidden = !app.hint;
   byId('hint').textContent = app.hint || '';
   byId('app-name').textContent = reuse.checked ? 'Restart Chromium in '+current.name : app.title;
+  byId('config-app').textContent = app.title;
   byId('app-task').textContent = app.task;
   byId('access').textContent = current.permission;
   byId('permission').textContent = (current.manual ? 'Your agent still has shell access to the profile.' :
@@ -70,7 +71,7 @@ function update(event) {
   const state = new URLSearchParams({app:selected,login:login.value,agent:agent.value,mode:active});
   byId('share').href = 'marketplace.html?' + state;
   byId('share').textContent = 'Copy kit link';
-  byId('prepare').href = 'prepare.html?' + state;
+  byId('nav-prepare').href = byId('prepare').href = 'prepare.html?' + state;
   if (location.protocol !== 'file:') history.replaceState(null,'','?'+state);
   byId('command').textContent = current.command;
   byId('copy').textContent = 'Copy command';

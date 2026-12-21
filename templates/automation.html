@@ -8,7 +8,7 @@
 <body class="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
-<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="prepare.html">Setup</a></nav></header>
+<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="prepare.html">Set up sbx</a><a href="index.html#story">How it works</a><a href="build.html">Build a kit</a><a href="faq.html">FAQ</a></nav></header>
 <main id="main">
 <article class="modes">
 <small>Chromium · A field guide</small>
@@ -62,7 +62,7 @@
 sbx exec quiet-browser sbx-chrome hide
 sbx exec quiet-browser sbx-chrome display-status</code></pre>
 <p>The status reads <code>attached</code> or <code>hidden</code>. Showing the window brings you back to the same session, including any changes the agent made while it was hidden. To end the live session, stop the sandbox with <code>sbx stop quiet-browser</code>.</p>
-<p>The detachable display is experimental and tested on macOS. It shows one window at a time, switching to a sign-in popup when one opens. See the <a href="security.html#access">access and security notes</a> before sharing a signed-in session.</p>
+<p>The detachable display is experimental and tested on macOS. It shows one window at a time, switching to a sign-in popup when one opens. See the <a href="faq.html#access">access and security notes</a> before sharing a signed-in session.</p>
 </section>
 <section id="switch"><h2>Switch modes and keep your profile</h2>
 <p>Already signed in with Shared? You can restart Chromium in the same sandbox. The bridge is already installed. Chromium keeps its profile, including saved cookies. Sites can still ask you to sign in again.</p>
@@ -79,4 +79,4 @@ sbx exec quiet-browser sbx-chrome display-status</code></pre>
 <p>The setting survives a sandbox restart. Keep using the original sandbox name. For Manual browsing, create a separate sandbox so the kit can set up the browser without agent tools.</p>
 <a class="action" href="marketplace.html">Browse the marketplace <span aria-hidden="true">→</span></a>
 </section></article>
-</main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="faq.html">FAQ</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
