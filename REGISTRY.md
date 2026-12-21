@@ -4,11 +4,11 @@ This registry lists kits from one Docker Hub namespace. The file `registry/ID.ya
 
 ## Update a version
 
-Run these commands from the root of the sbx-browser-kits repository with Node 24 and curl. Replace `chromium-display` with your kit ID and `2.2.6` with the release you tested.
+Run these commands from the root of the sbx-browser-kits repository with Node 24 and curl. Replace `chromium-display` with your kit ID and `2.2.7` with the release you tested.
 
 ```sh
 npm ci --ignore-scripts
-npm run pin -- chromium-display 2.2.6
+npm run pin -- chromium-display 2.2.7
 npm test
 npm run build
 npm run verify
