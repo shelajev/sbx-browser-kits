@@ -284,3 +284,35 @@ nav a[aria-current]{color:var(--accent)}
  .prep pre{flex-wrap:wrap;gap:.25rem;padding:.85rem}
  .prep pre button{padding:0}
 }
+
+.directory-jump{margin-left:auto}
+.build-link{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:1.75rem 0;border-top:1px solid var(--line);font-size:1.15rem}
+.build-link a,.handbook aside a:hover,.handbook small{color:var(--accent)}
+.handbook{display:grid;grid-template-columns:13rem minmax(0,49rem);justify-content:center;gap:5vw;padding:3rem 0}
+.handbook aside{position:sticky;top:3rem;align-self:start;display:grid;gap:.15rem}
+.handbook aside a{padding:.6rem 0;text-decoration:none;color:var(--muted);font-size:.96rem}
+.handbook article{margin:0;width:100%;min-width:0}
+.handbook h1{font-size:clamp(2.6rem,5vw,4.7rem)}
+.handbook p,.handbook li{font-size:1.09rem;line-height:1.65}
+.handbook article>p:first-of-type{font-size:1.35rem}
+.handbook pre{align-items:flex-start;background:#08090b;border:1px solid var(--line);gap:.5rem}
+.handbook pre code{font-size:.88rem;line-height:1.65;color:#dcf7ab;align-self:center}
+.handbook pre button{position:sticky;top:1rem}
+.handbook pre .yaml{white-space:pre;overflow-x:auto;overflow-wrap:normal;tab-size:2}
+.handbook .route strong{display:block;color:var(--ink);margin-bottom:.35rem}
+.handbook ul{list-style:none;padding:0;border-top:1px solid var(--line);margin:1.5rem 0}
+.handbook li{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.handbook li strong{font:500 1rem/1.6 ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
+.handbook section p code{color:var(--ink);background:var(--panel);padding:.08rem .24rem}
+@media(max-width:950px){
+ .handbook{display:block;padding:1.5rem 0}
+ .handbook aside{position:static;display:flex;gap:0 1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+ .handbook aside small{display:none}
+ .handbook li{display:block}
+ .handbook li strong{display:block}
+}
+@media(max-width:600px){
+ .directory-jump{display:none}
+ .handbook pre button{position:static;order:-1;margin-left:auto}
+ .handbook pre code{width:100%}
+}

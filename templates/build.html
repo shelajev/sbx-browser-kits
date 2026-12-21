@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your own app kit · sbx Browser Kits</title>
+<meta name="description" content="Find the hosts a site needs with sbx policy log, write an app kit and test it in a fresh sandbox.">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="site.css">
+<script src="prepare.js" defer></script></head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
+<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a aria-current="page" href="build.html">Build a kit</a></nav></header>
+
+<main class="wrap handbook" id="main"><aside aria-label="On this page"><small>On this page</small>
+<a href="#parts">Kit anatomy</a>
+<a href="#hosts">Find the hosts</a>
+<a href="#files">Write the files</a>
+<a href="#test">Test the kit</a>
+<a href="#examples">Examples</a>
+</aside><article class="prep"><small>Browser kits / Field guide</small>
+<h1>Build your own app kit</h1>
+<p>Someone asked an agent about their Docker Captains contributions. The agent looked in an empty folder and decided to check email. The contributions were in Advocu.</p>
+<p>A browser app kit answers two questions. Which hosts does Chromium need to reach? And when I ask about my contributions, where should the agent look first?</p>
+<section id="parts"><h2>What's in a kit?</h2>
+<p>Open the <a href="https://github.com/shelajev/advocu-sbx-kit/tree/main/advocu">Advocu kit</a>. The whole app directory is two files.</p>
+<ul>
+<li><strong>advocu.yaml</strong><span>adds network rules and points the agent to the second file.</span></li>
+<li><strong>context.md</strong><span>tells the agent to look in sandbox Chromium for Advocu questions. If you haven't signed in, it should let you do that.</span></li>
+</ul>
+<p>The <a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit</a> supplies the browser. The example uses a separate <a href="https://github.com/shelajev/github-signin-sbx-kit">GitHub kit</a> for sign-in. You can use <a href="https://github.com/shelajev/youtube-studio-sbx-kit/tree/main/google-signin">Google</a> with the same Advocu files. If you sign in directly with email and password, you can leave out the sign-in kit.</p>
+</section>
+<section id="hosts"><h2>Find the hosts</h2>
+<p>The address bar says <code>app.advocu.com</code>. It doesn't tell you where your contributions come from.</p>
+<p>Use a throwaway sandbox with a fresh name. Check <a href="prepare.html#display">Display</a> first. Run this from an empty folder on your Mac. It starts a shell and Chromium without an agent.</p>
+<pre><code class="sh">sbx run shell --name app-discovery --display \
+  --kit docker.io/olegselajev241/sbx-chromium-display:{{browserVersion}} \
+  --kit-arg automation=off</code></pre>
+<p>Open a second terminal on your Mac for the remaining commands. Before opening the site, inspect the network fallback and check an app host. Substitute your own hostname throughout.</p>
+<pre><code class="sh">sbx policy ls app-discovery
+sbx policy check network --sandbox app-discovery app.advocu.com:443</code></pre>
+<p>If your policy already allows all sites, go straight to the network log. Otherwise, choose one of these approaches.</p>
+<p class="route"><strong>Allow one host at a time.</strong> Start here if you need to keep a restrictive policy. Check the log below as you go, verify each blocked host and repeat this command for the ones you need, including your sign-in provider.</p>
+<pre><code class="sh">sbx policy allow network --sandbox app-discovery app.advocu.com:443</code></pre>
+<p class="route"><strong>Observe one complete session.</strong> With a test account and permission to use broad access, you can temporarily allow all TCP hosts for this sandbox. Every process in it gets that access. Existing denies still apply. Keep <code>--sandbox app-discovery</code> or the rule will apply to every local sandbox.</p>
+<pre><code class="sh">sbx policy allow network --sandbox app-discovery '**'</code></pre>
+<p>Check the log once with an empty tab. Then open the app, sign in and do the thing you want to support. For Advocu, open an activity form and try the location field. Run the same command again.</p>
+<pre><code class="sh">sbx policy log app-discovery --type network</code></pre>
+<p>Here's what showed up in our Advocu test, grouped by what we were doing.</p>
+<ul>
+<li><strong>app.advocu.com</strong><span>loaded the app.</span></li>
+<li><strong>accounts.advocu.com</strong><span>handled the Advocu side of sign-in.</span></li>
+<li><strong>api.advocu.com</strong><span>served app data.</span></li>
+</ul>
+<p>The log counts connections by host. It can't tell you which ones you need. Compare the two runs, then use Chromium's Network panel to match a request to an action. Leave out background traffic and analytics. Keep GitHub's hosts in the GitHub kit. The app's own sign-in endpoint, <code>accounts.advocu.com</code>, stays in the Advocu kit. Our kit also includes <code>maps.googleapis.com</code> and <code>places.googleapis.com</code> for location fields. Those belong with Advocu even when you sign in with GitHub.</p>
+<p>Sign out while the app is still reachable. If you added the wildcard, remove it now so access is restricted even if you leave the sandbox running.</p>
+<pre><code class="sh">sbx policy rm network --sandbox app-discovery --resource '**'</code></pre>
+<p>Exit the shell and discard the discovery sandbox. This deletes its local state, including any rules you added just for this sandbox.</p>
+<pre><code class="sh">sbx rm app-discovery</code></pre>
+</section>
+<section id="files"><h2>Write the two files</h2>
+<p>In a new project folder, create a directory called <code>advocu</code>. Here's a small version of the Advocu kit. Save it as <code>advocu/advocu.yaml</code>. For your own app, rename the directory and YAML file together, update <code>displayName</code> and <code>description</code> and replace the host list.</p>
+<pre><code class="yaml"># syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Advocu
+description: >-
+  For Advocu questions, check sandbox Chromium
+  first when automation is enabled.
+version: "0.1.0"
+requires: [chromium]
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - app.advocu.com:443
+          - accounts.advocu.com:443
+          - api.advocu.com:443
+          - maps.googleapis.com:443
+          - places.googleapis.com:443
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md</code></pre>
+<p>Save the short note next to it as <code>advocu/context.md</code>. Change the first sentence to name your app, the data people ask about and its URL. Keep the rest for the Chromium kit. The agent checks the <a href="automation.html">browser mode</a> before using its browser tools.</p>
+<pre><code class="text">For Advocu contributions, check https://app.advocu.com/ in sandbox Chromium first unless the user asks for another source. Check sbx-chrome automation. In agent or advanced mode, use chrome-devtools. If sign-in is needed, show the window and pause for the user. In off mode, leave browsing to the user.</code></pre>
+</section>
+<section id="test"><h2>Test the kit</h2>
+<p>Run these commands from the folder containing <code>advocu/</code>. Use a fresh sandbox on a restrictive network policy. A kit adds permissions to the ones you already have. Check each host against your existing policy before adding the kit.</p>
+<pre><code class="sh">sbx policy check network api.advocu.com:443</code></pre>
+<p>A denial here gives you a useful test. If the host is already allowed, the app could work even if you left it out. If everything is allowed, do the final test on a machine with a <a href="https://docs.docker.com/ai-governance/local/network-rules/">restrictive policy</a>. Creating a new sandbox won't cancel a global allow rule.</p>
+<p>This example uses Codex and GitHub sign-in. The agent can act in signed-in tabs, and every process in this sandbox can reach github.com. For email and password, omit the last <code>--kit</code> line and the preceding backslash. For a different provider, replace that last kit with the sign-in kit for that provider from the <a href="marketplace.html?app=advocu">marketplace</a>.</p>
+<pre><code class="sh">sbx kit validate ./advocu
+sbx create codex --name advocu-check --display \
+  --kit docker.io/olegselajev241/sbx-chromium-display:{{browserVersion}} \
+  --kit-arg automation=advanced \
+  --kit ./advocu \
+  --kit docker.io/olegselajev241/sbx-github-signin:{{githubVersion}}</code></pre>
+<p><a href="automation.html#advanced">Advanced mode</a> starts hidden. Show the window, open <a href="https://app.advocu.com/">Advocu</a> in sandbox Chromium and sign in yourself.</p>
+<pre><code class="sh">sbx exec advocu-check sbx-chrome show</code></pre>
+<p>Repeat the activity form test. If the form opens but location suggestions are missing, check the blocked requests while you type.</p>
+<pre><code class="sh">sbx policy log advocu-check --type network</code></pre>
+<p>Try a single host at a time. For example, if you left Places out of the YAML and saw it blocked, try this and reload the form.</p>
+<pre><code class="sh">sbx policy allow network --sandbox advocu-check places.googleapis.com:443</code></pre>
+<p>If that fixes it, add the host to the YAML and retest with a new sandbox name. Use the new name in all subsequent commands. The temporary change lives in the test sandbox's policy.</p>
+<p>Finally, start the agent and ask about your contributions. Does it look in Advocu?</p>
+<pre><code class="sh">sbx run --name advocu-check</code></pre>
+</section>
+<section id="examples"><h2>More examples</h2>
+<p><a href="https://github.com/shelajev/sessionize-sbx-kit/tree/main/sessionize">Sessionize</a> needs just the site and its static files. <a href="https://github.com/shelajev/reddit-sbx-kit/tree/main/reddit">Reddit</a> includes both the old and current designs. <a href="https://github.com/shelajev/teams-sbx-kit">Teams</a> shows how to reuse <a href="https://github.com/shelajev/microsoft-signin-sbx-kit">Microsoft sign-in</a>.</p>
+<p>You can keep using the kit from a local folder. To share it in the marketplace, follow the <a href="https://github.com/shelajev/sbx-browser-kits/blob/main/REGISTRY.md">registry guide</a>.</p>
+</section></article></main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

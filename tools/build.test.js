@@ -10,6 +10,15 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   const {kits,recipes} = compile(readRegistry());
   execFileSync(process.execPath,['tools/build.js']);
   const market = read('marketplace.html');
+  const tutorial = read('build.html');
+  assert.match(market, /href="build.html"/);
+  assert(!tutorial.includes('{{'));
+  assert.match(tutorial, /sbx kit validate .\/advocu/);
+  assert.match(tutorial, /sbx policy allow network --sandbox app-discovery '\*\*'/);
+  assert.match(tutorial, /sbx policy rm network --sandbox app-discovery --resource/);
+  const example = parse(tutorial.split('<code class="yaml">')[1].split('</code>')[0]);
+  assert.deepEqual(example.requires, ['chromium']);
+  assert.equal(example.capabilities[1].config.contentFile, './context.md');
   const prep = read('prepare.html');
   assert(prep.includes('id="return-kit"') && market.includes('id="share"'));
   assert(!market.includes('platform.allowExperimentalFeatures'));
@@ -39,7 +48,7 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   }
   assert.equal(market.match(/<code>sbx run codex /g).length,commands.length);
   for (const [,id] of read('app.js').matchAll(/byId\('([^']+)'\)/g)) assert(market.includes('id="'+id+'"'),id);
-  for (const page of [market,security,read('index.html'),guide,prep]) {
+  for (const page of [market,security,read('index.html'),guide,prep,tutorial]) {
     assert.match(page,/href="site\.css\?v=[0-9a-f]{12}"/);
     for (const [,path] of page.matchAll(/(?:src|href)="([^"?#]+)/g))
       if (!path.includes(':')) assert(existsSync('_site/'+path),path);

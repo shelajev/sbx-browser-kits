@@ -69,6 +69,10 @@ render('marketplace.html',{directory,fallback:'<noscript><section class="wrap fa
   fallback.join('\n')+'</section></noscript>'});
 render('security.html',{network});
 render('prepare.html');
+render('build.html',{
+  browserVersion:kits.find(k=>k.kind==='browser').version,
+  githubVersion:kits.find(k=>k.id==='github-signin').version
+});
 render('automation.html',{'browserVersion':kits.find(k=>k.kind==='browser').version});
 write('kits.js','globalThis.catalog = '+JSON.stringify(catalog)+';\n');
 write('catalog.json',JSON.stringify({schema:1,kits:kits.map(({search,...kit})=>kit)},null,2)+'\n');

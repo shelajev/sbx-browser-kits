@@ -1,6 +1,6 @@
 'use strict';
 const link = document.getElementById('return-kit');
-if (new URLSearchParams(location.search).has('app')) {
+if (link && new URLSearchParams(location.search).has('app')) {
   link.href = 'marketplace.html' + location.search;
   document.querySelector('nav a').href = link.href;
   link.textContent = 'Back to your kit →';
