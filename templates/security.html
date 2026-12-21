@@ -37,7 +37,7 @@
     <section>
       <h2>Which sites can load</h2>
       <div>
-        <p>By default, Docker Sandboxes blocks connections unless a rule allows them. Kits add to existing rules. Every process in the sandbox shares that access.</p>
+        <p>Your <a href="https://docs.docker.com/ai-governance/local/network-rules/">network policy</a> determines which sites every process in the sandbox can reach. With <code>allow-all</code>, sites are reachable unless blocked by another rule. For tighter control, start with a restrictive policy. Kits add access to the hosts listed below without removing any existing access.</p>
         {{network}}
       </div>
     </section>

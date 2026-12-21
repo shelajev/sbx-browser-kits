@@ -18,6 +18,8 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   assert.equal(guide.split('sbx-chromium-display:'+browser.version).length,4);
   assert.match(guide,/automation=agent[\s\S]+sbx run shell[\s\S]+automation=off[\s\S]+automation=advanced/);
   assert(!guide.includes('{{'));
+  assert(guide.includes('assets/advanced-mode.svg') && !guide.includes('modes.js'));
+  assert(guide.includes('allow-all') && security.includes('allow-all'));
   const entries = JSON.parse(read('catalog.json')).kits;
   assert.deepEqual(entries.map(k=>k.id).sort(),kits.map(k=>k.id).sort());
   for (const k of kits) {
@@ -32,6 +34,7 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   assert.equal(market.match(/<code>sbx run codex /g).length,commands.length);
   for (const [,id] of read('app.js').matchAll(/byId\('([^']+)'\)/g)) assert(market.includes('id="'+id+'"'),id);
   for (const page of [market,security,read('index.html'),guide]) {
+    assert.match(page,/href="site\.css\?v=[0-9a-f]{12}"/);
     for (const [,path] of page.matchAll(/(?:src|href)="([^"?#]+)/g))
       if (!path.includes(':')) assert(existsSync('_site/'+path),path);
   }

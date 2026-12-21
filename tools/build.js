@@ -1,5 +1,6 @@
 import {cpSync,existsSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {compile,readRegistry} from './registry.js';
+import {createHash} from 'node:crypto';
 
 const catalog = compile(readRegistry());
 const {kits,modes,recipes} = catalog;
@@ -49,11 +50,12 @@ const network = kits.map(k=>'<p><a href="'+k.source+'">'+escape(k.title)+
 
 rmSync('_site',{force:true,recursive:true});
 mkdirSync('_site');
-for (const path of ['index.html','app.js','modes.js','assets','site.css','picker.js','picker.css','story.js','NOTICES.txt','src/LICENSE'])
+for (const path of ['app.js','assets','site.css','picker.js','picker.css','story.js','NOTICES.txt','src/LICENSE'])
   cpSync(path,'_site/'+path,{recursive:true});
 const write = (file,data)=>writeFileSync('_site/'+file,data);
-function render(file,slots) {
-  let html = readFileSync('templates/'+file,'utf8');
+const cssVersion = createHash('sha256').update(readFileSync('site.css')).digest('hex').slice(0,12);
+function render(file,slots={},source='templates/'+file) {
+  let html = readFileSync(source,'utf8').replace('href="site.css"', 'href="site.css?v='+cssVersion+'"');
   for (const [slot,value] of Object.entries(slots)) {
     const key = '{{'+slot+'}}';
     if (!html.includes(key)) throw Error('Missing '+key);
@@ -61,6 +63,7 @@ function render(file,slots) {
   }
   write(file,html);
 }
+render('index.html',{},'index.html');
 render('marketplace.html',{directory,fallback:'<noscript><section class="wrap fallback"><h2>Codex quickstarts</h2>'+
   '<p>Run from an empty folder with Docker Sandboxes and Display enabled. Review the kit sources below first.</p>'+
   fallback.join('\n')+'</section></noscript>'});
