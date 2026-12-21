@@ -1,6 +1,7 @@
 import {cpSync,existsSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {compile,readRegistry} from './registry.js';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 
 const catalog = compile(readRegistry());
 const {kits,modes,recipes} = catalog;
@@ -73,7 +74,12 @@ render('faq.html',{network});
 // Preserve bookmarked sections and previously published links.
 cpSync('_site/faq.html','_site/security.html');
 render('prepare.html');
+const example = file => readFileSync('templates/advocu/'+file,'utf8').trimEnd()
+  .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+execFileSync('tar',['-czf','_site/advocu.tar.gz','-C','templates','advocu/advocu.yaml','advocu/context.md']);
 render('build.html',{
+  exampleYaml:example('advocu.yaml'),
+  exampleContext:example('context.md'),
   browserVersion:kits.find(k=>k.kind==='browser').version,
   githubVersion:kits.find(k=>k.id==='github-signin').version
 });

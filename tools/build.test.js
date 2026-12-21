@@ -16,7 +16,12 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   assert.match(tutorial, /sbx kit validate .\/advocu/);
   assert.match(tutorial, /sbx policy allow network --sandbox app-discovery '\*\*'/);
   assert.match(tutorial, /sbx policy rm network --sandbox app-discovery --resource/);
-  const example = parse(tutorial.split('<code class="yaml">')[1].split('</code>')[0]);
+  const archive = file=>execFileSync('tar',['-xOzf','_site/advocu.tar.gz','advocu/'+file],{encoding:'utf8'}).trimEnd();
+  for (const [type,file] of [['yaml','advocu.yaml'],['text','context.md']]) {
+    const snippet = tutorial.split('<code class="'+type+'">')[1].split('</code>')[0];
+    assert.equal(snippet.replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&'),archive(file));
+  }
+  const example = parse(archive('advocu.yaml'));
   assert.deepEqual(example.requires, ['chromium']);
   assert.equal(example.capabilities[1].config.contentFile, './context.md');
   const prep = read('prepare.html');
