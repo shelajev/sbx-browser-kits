@@ -1,0 +1,15 @@
+kind: app
+title: Reddit
+access: reddit.com, old.reddit.com, www.reddit.com, accounts.reddit.com, www.redditstatic.com, a.thumbs.redditmedia.com, b.thumbs.redditmedia.com, styles.redditmedia.com, emoji.redditmedia.com, i.redd.it, preview.redd.it and external-preview.redd.it on port 443.
+address: https://www.reddit.com/login/
+task: Use Old Reddit and the current Reddit site in one Chromium profile.
+terms: reddit old.reddit.com subreddit communities threads posts comments
+emailLabel: Reddit account or public browsing
+modes: [shared, manual, advanced]
+explicitAgent: true
+logins:
+  email: reddit
+  google-signin: reddit-google
+hint: For the compact layout, open https://old.reddit.com/ in the same window. You can switch back to https://www.reddit.com/ at any time.
+version: 0.1.0
+digest: sha256:9e656303de153be5199e2dfa44f2ae95a931828568bc5d9db50444341e1c529f
