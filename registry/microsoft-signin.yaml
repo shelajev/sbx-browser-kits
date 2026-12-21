@@ -1,0 +1,6 @@
+kind: provider
+title: Microsoft
+access: Microsoft sign-in, account verification and Terms of Use services, plus static assets from Microsoft, Office and SharePoint on port 443.
+notice: Complete sign-in and Authenticator prompts yourself. Your Microsoft session may stay active in the sandbox.
+version: 0.1.0
+digest: sha256:13ab487ee4febdbfe07dcbd699d37fe3fe48f6e851e3b487932c0c15134d54f5

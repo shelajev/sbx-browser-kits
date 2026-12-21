@@ -1,0 +1,16 @@
+kind: app
+title: Microsoft Teams
+access: teams.live.com, teams.microsoft.com, teams.cloud.microsoft and specific Teams configuration and static asset hosts on port 443.
+address: https://teams.live.com/
+task: Catch up on chats and draft replies.
+terms: microsoft teams personal chat messages decisions follow-ups
+manual: Open a personal Teams chat and paste the messages you want to discuss into the terminal. Ask your agent to list decisions and follow-ups.
+prompt: What changed in my recent Teams chats? List decisions and follow-ups with the sender and time. Keep any draft replies here.
+intro: Sign in with your personal Microsoft account and open Chat.
+hint: This quickstart opens personal Teams. Opening a conversation may mark it as read.
+explicitAgent: true
+modes: [shared, manual, advanced]
+logins:
+  microsoft-signin: teams-personal
+version: 0.1.0
+digest: sha256:70fb7b56716c07f18bd9e5428f5b0c7bf2a48ba8165fc802ad1dc72aa01744ed
