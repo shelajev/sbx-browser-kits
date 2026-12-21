@@ -1,7 +1,7 @@
 kind: app
 title: LinkedIn
-version: 0.1.1
-digest: sha256:3f0626bc1a338af0d153ccb74c97488364a38faab535e289b16c5d14be547f8b
+version: 0.1.2
+digest: sha256:6e2c7d6e09249e46c4cbc281bafce56fde34071186a166a321f01707d6f97be5
 access: linkedin.com, www.linkedin.com and the static, media and dms hosts under licdn.com on port 443.
 address: https://www.linkedin.com/login
 task: Access LinkedIn and its media in a dedicated Chromium profile.

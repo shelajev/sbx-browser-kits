@@ -1,7 +1,7 @@
 kind: app
 title: YouTube Studio
-version: 0.2.3
-digest: sha256:091fad8beefb393e9f6bed20b068559a3d127ffd209fe3282178c0a949bdaade
+version: 0.2.4
+digest: sha256:96e2a6a52a2231206cf94c42844ede89dc2ebe873ceb014f9e92c84f221cde8c
 access: YouTube pages, account redirects, images and fonts. You can review analytics even if playback fails because the kit leaves out rotating video stream hosts.
 address: https://studio.youtube.com/
 task: Access YouTube Studio, channel content and analytics in sandbox Chromium.

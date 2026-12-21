@@ -1,7 +1,7 @@
 kind: app
 title: Sessionize
-version: 0.1.4
-digest: sha256:35992a5ac3b37f70cc8df040072c43f1edcd9d561becf3a9b9c347b2bda0f6b2
+version: 0.1.5
+digest: sha256:59578400ead7f62fcd4dd1759ae84a86770ceae0a064b80deead2384b32ed630
 access: sessionize.com and cdn.sessionize.com. Other sign-in providers may need more hosts.
 address: https://sessionize.com/login
 task: Access Sessionize speaker profiles, events and proposals in sandbox Chromium.

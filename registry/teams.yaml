@@ -9,5 +9,5 @@ explicitAgent: true
 modes: [shared, manual, advanced]
 logins:
   microsoft-signin: teams-personal
-version: 0.1.1
-digest: sha256:1ab8ee22cb5c3a30f592baeed15691259ca60acb34fe735f54dc498743185ddd
+version: 0.1.2
+digest: sha256:01f29404867140dcf726ef3bc5d13a34ca5fd1b23f35560136e66ae1567d888e

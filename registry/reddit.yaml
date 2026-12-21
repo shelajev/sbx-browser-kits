@@ -11,5 +11,5 @@ logins:
   email: reddit
   google-signin: reddit-google
 hint: For the compact layout, open https://old.reddit.com/ in the same window. You can switch back to https://www.reddit.com/ at any time.
-version: 0.1.0
-digest: sha256:9e656303de153be5199e2dfa44f2ae95a931828568bc5d9db50444341e1c529f
+version: 0.1.1
+digest: sha256:54b9d560c143cb1dbc230c5226385041f0c1cb3b5e912a7042e6a623d5524630

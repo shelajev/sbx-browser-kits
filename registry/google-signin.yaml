@@ -1,6 +1,6 @@
 kind: provider
 title: Google
-version: 0.2.3
-digest: sha256:cc2749e3bdf075dff3d8eb9a0730c496a347e1cc84a2484efbf8ac7df132f183
+version: 0.2.4
+digest: sha256:d2c8b6135095f6387d5040c4cd2fa48557a9d2aa23e56f76254bf5eb73a3afa8
 access: specific Google Accounts hosts, including regional destinations. Other Google services have separate access requirements.
 source: youtube-studio-sbx-kit/tree/main/google-signin

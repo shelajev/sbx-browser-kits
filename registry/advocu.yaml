@@ -11,5 +11,5 @@ logins:
   github-signin: advocu-github
   email: advocu-email
   google-signin: advocu-google
-version: 0.1.0
-digest: sha256:bcfae9fa0f6564d8aa4c384e5ca458655bd36994b3c7d7bff15ae90d34c6d0c3
+version: 0.1.1
+digest: sha256:06c9ea185cd3adba7df0c66c9ed924c2d4cfcc38d1e6928963fdba0601b3baca

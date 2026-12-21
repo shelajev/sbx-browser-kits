@@ -4,11 +4,11 @@ This registry lists kits from one Docker Hub namespace. The file `registry/ID.ya
 
 ## Update a version
 
-Run these commands from the root of the sbx-browser-kits repository with Node 24 and curl. Replace `chromium-display` with your kit ID and `2.2.5` with the release you tested.
+Run these commands from the root of the sbx-browser-kits repository with Node 24 and curl. Replace `chromium-display` with your kit ID and `2.2.6` with the release you tested.
 
 ```sh
 npm ci --ignore-scripts
-npm run pin -- chromium-display 2.2.5
+npm run pin -- chromium-display 2.2.6
 npm test
 npm run build
 npm run verify
@@ -38,6 +38,8 @@ logins:
 Run `npm run pin -- example 1.0.0` with the actual name and version. Follow the same checks as a version update. Give each login a unique sandbox name. The `email` option needs only the app and Chromium, while every other key must match a provider file.
 
 Describe what the app kit makes accessible in `task`. Keep workflows and prompts out of the kit and the setup instructions.
+
+In the app kit itself, add `com.docker.sandbox/agent-context@1` with a short `context.md`. The description appears in the agent’s kit list, so name the service and mention Chromium there. Include the app URL in the context. For service questions, suggest checking the browser first when automation is enabled, even in an empty workspace. Leave sign-in to the user and respect manual mode. See the [Advocu example](https://github.com/shelajev/advocu-sbx-kit/tree/main/advocu).
 
 The first login and the first browsing mode are the defaults. Every mode applies to every login in that file. List only combinations you tested. For shared browsing, add `shared` to the modes. Set `explicitAgent: true` if the kit needs `automation=agent` to enable sharing. To offer a detachable window, append `advanced` after `shared`. For example, `modes: [manual, shared, advanced]` defaults to Manual. Advanced requires Shared and always passes `automation=advanced` immediately after Chromium. Keep manual-only apps at `modes: [manual]`. See [DEV Community](registry/devto.yaml) for an example.
 

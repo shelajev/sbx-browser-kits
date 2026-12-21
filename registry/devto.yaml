@@ -1,7 +1,7 @@
 kind: app
 title: DEV Community
-version: 0.1.1
-digest: sha256:e96af6ef1de6671b12b55913528373ccb2d4c84aa2ea158e1d939dad85763333
+version: 0.1.2
+digest: sha256:661220f06db6339d9d4df91323db24eb92bc6cd5208319ff9d24abe785b44849
 access: dev.to, assets.dev.to and media2.dev.to on port 443.
 address: https://dev.to/enter
 task: Access DEV posts, drafts and media in sandbox Chromium.

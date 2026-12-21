@@ -10,5 +10,5 @@ logins:
   email: substack-email
 hint: Preview. Sign-in hasn’t been tested in the sandbox yet. Enter your email code directly in sandbox Chromium.
 explicitAgent: true
-version: 0.1.0
-digest: sha256:3078d268c5b38b32145932e0a0cae27a1e6b31d016be5a7f0fd02575f7f4d0db
+version: 0.1.1
+digest: sha256:ba35eac7c394068c8c51f0d50150276e89c255ae9a22e1f169fb5cc6e78712d4
