@@ -1,0 +1,15 @@
+kind: app
+title: Advocu
+access: app.advocu.com, accounts.advocu.com, api.advocu.com, maps.googleapis.com and places.googleapis.com on port 443.
+address: https://app.advocu.com/
+task: Access your Advocu dashboard, activity forms and contribution history in sandbox Chromium.
+terms: docker captains community ambassador program activities events talks articles contributions
+hint: Choose the sign-in method linked to your program membership. Another account may open an application form instead of your dashboard.
+modes: [advanced, shared, manual]
+explicitAgent: true
+logins:
+  github-signin: advocu-github
+  email: advocu-email
+  google-signin: advocu-google
+version: 0.1.0
+digest: sha256:bcfae9fa0f6564d8aa4c384e5ca458655bd36994b3c7d7bff15ae90d34c6d0c3

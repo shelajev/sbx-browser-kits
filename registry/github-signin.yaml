@@ -2,5 +2,5 @@ kind: provider
 title: GitHub
 version: 0.1.0
 digest: sha256:c02f688bdec4c1401f78b095ccf0a256924da5605a7150fb3f941db395e15fab
-access: github.com and github.githubassets.com on port 443. Every process in the sandbox can reach repository pages. Your GitHub session may stay active after you return to DEV.
+access: github.com and github.githubassets.com on port 443. Every process in the sandbox can reach repository pages. Your GitHub session may stay active after you return to the app.
 notice: The GitHub kit allows every sandbox process to reach github.com, including repository pages. Your GitHub session may stay active. Sign in only if you trust the agent and kits with that session.
