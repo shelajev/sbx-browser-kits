@@ -2,7 +2,7 @@ kind: app
 title: Microsoft Teams
 access: teams.live.com, teams.microsoft.com, teams.cloud.microsoft and specific Teams configuration and static asset hosts on port 443.
 address: https://teams.live.com/
-task: Access Microsoft Teams and its web resources in sandbox Chromium.
+task: Open personal Teams chats and conversations in a separate Chromium profile.
 terms: microsoft teams personal chat messages decisions follow-ups
 hint: This quickstart opens personal Teams. Opening a conversation may mark it as read.
 explicitAgent: true

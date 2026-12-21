@@ -1,6 +1,6 @@
 'use strict';
 const byId = id => document.getElementById(id);
-const query = byId('query'), login = byId('login'), mode = byId('mode'), agent = byId('agent');
+const login = byId('login'), mode = byId('mode'), agent = byId('agent');
 const {kits,agents,modes,recipes} = globalThis.catalog;
 const apps = new Map(kits.filter(k=>k.kind==='app').map(k=>[k.id,k]));
 const params = new URLSearchParams(location.search);
@@ -31,6 +31,7 @@ function selectApp(id,preferred) {
   options(mode,Object.entries(modes).filter(([id])=>app.modes.includes(id)),app.modes[0]);
 }
 selectApp(apps.has(params.get('app'))?params.get('app'):apps.keys().next().value,params.get('login'));
+if (apps.get(selected).modes.includes(params.get('mode'))) mode.value=params.get('mode');
 let current, copyTimer;
 function update() {
   const app = apps.get(selected);
@@ -51,7 +52,17 @@ function update() {
   byId('hint').textContent = app.hint || '';
   byId('app-name').textContent = app.title;
   byId('app-task').textContent = app.task;
-  byId('permission').textContent = current.permission;
+  byId('access').textContent = current.permission;
+  byId('mode-note').textContent = ({
+    advanced: 'Chromium starts hidden. Your agent can act as you in signed-in tabs.',
+    shared: 'You and your agent can both act in signed-in tabs.',
+    manual: 'You control Chromium. Your agent still has shell access to the profile.'
+  })[mode.value] + (login.value==='github-signin' ? ' All sandbox processes can reach GitHub.' : '') + ' ';
+  const state = new URLSearchParams({app:selected,login:login.value,agent:agent.value,mode:mode.value});
+  byId('share').href = 'marketplace.html?' + state;
+  byId('share').textContent = 'Copy kit link';
+  byId('prepare').href = 'prepare.html?' + state;
+  if (location.protocol !== 'file:') history.replaceState(null,'','?'+state);
   byId('command').textContent = current.command;
   byId('copy').textContent = 'Copy command';
   byId('selection').textContent = [app.title, agents[agent.value], login.selectedOptions[0].textContent, mode.selectedOptions[0].textContent].join(', ');
@@ -61,19 +72,17 @@ function update() {
   byId('resume').textContent = 'sbx run --name ' + current.name;
   byId('source').href = app.source;
 }
-function filter() {
-  const words = query.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const matches = [...apps.keys()].filter(id=>words.every(w=>apps.get(id).search.includes(w)));
-  for (const [id,b] of choices) b.hidden = !matches.includes(id);
-  if (!matches.includes(selected)) selectApp(matches[0]);
-  byId('matches').textContent = matches.length + (matches.length===1 ? ' kit' : ' kits');
-  byId('reset').hidden = !query.value;
-  byId('empty').hidden = !!matches.length;
-  byId('builder').hidden = !matches.length;
-  update();
-}
-byId('reset').onclick = () => {query.value='';filter();query.focus();};
-query.oninput=filter;
+byId('share').onclick=async event=>{
+  event.preventDefault();
+  const link=byId('share'), url=link.href;
+  const shareUrl=location.protocol==='file:' ? 'https://shelajev.github.io/sbx-browser-kits/marketplace.html'+link.search : url;
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    if (link.href===url) link.textContent='Link copied';
+  } catch {
+    window.prompt('Copy this kit link',shareUrl);
+  }
+};
 agent.onchange=update;
 mode.onchange=login.onchange=update;
 byId('copy').onclick=async () => {
@@ -91,5 +100,5 @@ byId('copy').onclick=async () => {
   clearTimeout(copyTimer);
   copyTimer=setTimeout(()=>byId('copy').textContent='Copy command',3000);
 };
-filter();
+update();
 document.body.classList.add('interactive');

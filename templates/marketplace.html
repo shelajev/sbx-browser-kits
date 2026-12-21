@@ -8,53 +8,38 @@
 <body class="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
-<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a></nav></header>
+<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="#directory">All kits ↓</a></nav></header>
 <main id="main">
 <div id="catalog"><section class="market wrap" aria-labelledby="market-title">
-  <div class="topline"><h2 id="market-title">Find a kit</h2><a href="#setup">What you’ll need ↓</a></div>
-  <p class="requirements"><a href="#directory">Browse all kits ↓</a> · Use <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> with Display and an account for the agent you choose. These examples target macOS with sbx 0.56.</p>
-  <div class="app-search" role="search">
-    <label for="query">Search the marketplace</label>
-    <div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    <input id="query" type="search" placeholder="Search by app or task" autocomplete="off">
-    <button class="plain" id="reset" hidden>Clear</button></div>
-    <span id="matches" role="status"></span>
-  </div>
+  <div class="topline"><h1 id="market-title">Find a kit</h1><a id="prepare" href="prepare.html">First time? Set up sbx →</a></div>
+  <p class="intro">Pick an app for your agent to use in a separate Chromium profile. Copy a kit link to open on your Mac.</p>
   <div id="choices" role="group" aria-label="Applications"></div>
-  <p id="empty" hidden>No kit found. Try “talks”, “views” or “messages”.</p>
   <div id="builder">
+    <div class="discovery">
+      <p id="app-task" aria-live="polite"></p>
+      <a id="share" aria-live="polite" href="marketplace.html">Copy kit link</a>
+    </div>
     <div class="controls">
-      <h3 id="app-name"></h3>
-      <p id="app-task"></p>
-      <label for="agent">Agent</label>
-      <select id="agent"></select>
-      <label for="login">Sign in to the app with</label>
-      <select id="login"></select>
-      <p hidden id="hint"></p>
-      <label for="mode">Browser tools</label>
-      <select id="mode" aria-describedby="permission"></select>
-      <p id="permission"></p>
-      <a href="automation.html">Compare browser modes ↗</a>
-      <p hidden id="agy">The <a href="https://hub.docker.com/r/sbx/antigravity">Antigravity kit</a> lets the agent run tools without asking for approval.</p>
+      <label>Agent<select id="agent"></select></label>
+      <label>Sign in with<select id="login"></select></label>
+      <label>Browser mode<select id="mode" aria-describedby="permission"></select></label>
     </div>
     <div class="output">
-      <details id="setup"><summary>Before you run a kit</summary>
-        <p>Install the <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes CLI</a> and check that <code>sbx run --help</code> lists <code>--display</code>. <a href="security.html#display">Missing the flag?</a></p>
-        <p>sbx installs the agent in the sandbox. You’ll need access to the agent and the app you choose. Sign in to the agent in the terminal if prompted. Type your app password only in the sandbox browser. <a href="security.html#clipboard">Pasting into Chromium</a></p>
-        <p>These are community kits published under <a href="https://hub.docker.com/u/olegselajev241">olegselajev241</a>. Review the app and browser kit sources before you run them.</p>
-        <p>Choose your agent and browser tools when you create the sandbox. If you reuse an existing name, sbx can reopen the old sandbox. Use a fresh name after changing a kit or its settings.</p>
-        <p>
-          <a id="source">App kit source ↗</a>
-          <a hidden id="provider-source"></a>
-          <a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a>
-        </p>
-      </details>
+      <p id="permission"><span id="mode-note"></span> <a href="automation.html">Compare modes</a></p>
+      <p hidden id="agy">Antigravity can run tools without asking for approval.</p>
       <div class="terminal">
-        <div><span>Terminal</span><button id="copy">Copy command</button></div>
+        <div><span id="app-name"></span><button id="copy">Copy command</button></div>
         <pre><code id="command"></code></pre>
       </div>
-      <p class="hint">Paste this command into your terminal from an empty folder. sbx shares that folder with the sandbox. Your agent starts in the terminal and <code>--display</code> enables desktop windows.</p>
+      <p class="hint">Run in an empty folder. The sandbox can read and write its contents. Use a new name to change settings.</p>
       <p id="selection" class="sr" role="status"></p>
+      <details id="setup"><summary>Permissions and kit sources</summary>
+        <p id="access"></p>
+        <p><a id="source">App kit ↗</a> <a hidden id="provider-source"></a>
+        <a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a>
+        <a href="security.html">Security</a></p>
+      </details>
+      <h2>After launch</h2>
       <div hidden id="connect-agy">
         <h3>Connect Antigravity to Chromium</h3>
         <p>Once per sandbox, run this in a second terminal on your computer.</p>
@@ -66,12 +51,12 @@
         <p>Advanced mode starts hidden. Run this in another terminal on your computer.</p>
         <pre><code id="show-command"></code></pre>
       </div>
-      <h3>In the Chromium window</h3>
+      <p id="hint" hidden></p>
       <p>Open <strong id="open-app"></strong> in sandbox Chromium and sign in yourself.</p>
       <p>To reopen this sandbox with the same settings, run <code id="resume"></code>.</p>
     </div>
   </div>
 </section>
-{{fallback}}
+<noscript><p class="wrap"><a href="prepare.html">Set up sbx</a></p></noscript>{{fallback}}
 {{directory}}</div>
-</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

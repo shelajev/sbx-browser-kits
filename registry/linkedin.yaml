@@ -4,7 +4,7 @@ version: 0.1.2
 digest: sha256:6e2c7d6e09249e46c4cbc281bafce56fde34071186a166a321f01707d6f97be5
 access: linkedin.com, www.linkedin.com and the static, media and dms hosts under licdn.com on port 443.
 address: https://www.linkedin.com/login
-task: Access LinkedIn and its media in a dedicated Chromium profile.
+task: Open your LinkedIn feed, profile and messages in a separate Chromium window.
 terms: linkedin linked in messages networking contacts followup draft introductions
 emailLabel: Email and password
 modes: [manual]

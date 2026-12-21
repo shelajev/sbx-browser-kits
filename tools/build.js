@@ -50,7 +50,7 @@ const network = kits.map(k=>'<p><a href="'+k.source+'">'+escape(k.title)+
 
 rmSync('_site',{force:true,recursive:true});
 mkdirSync('_site');
-for (const path of ['app.js','assets','site.css','picker.js','picker.css','story.js','NOTICES.txt','src/LICENSE'])
+for (const path of ['prepare.js','app.js','assets','site.css','picker.js','picker.css','story.js','NOTICES.txt','src/LICENSE'])
   cpSync(path,'_site/'+path,{recursive:true});
 const write = (file,data)=>writeFileSync('_site/'+file,data);
 const cssVersion = createHash('sha256').update(readFileSync('site.css')).digest('hex').slice(0,12);
@@ -68,6 +68,7 @@ render('marketplace.html',{directory,fallback:'<noscript><section class="wrap fa
   '<p>Run from an empty folder with Docker Sandboxes and Display enabled. Review the kit sources below first.</p>'+
   fallback.join('\n')+'</section></noscript>'});
 render('security.html',{network});
+render('prepare.html');
 render('automation.html',{'browserVersion':kits.find(k=>k.kind==='browser').version});
 write('kits.js','globalThis.catalog = '+JSON.stringify(catalog)+';\n');
 write('catalog.json',JSON.stringify({schema:1,kits:kits.map(({search,...kit})=>kit)},null,2)+'\n');

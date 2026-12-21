@@ -8,7 +8,7 @@
 <body class="guide">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
-<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a></nav></header>
+<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="prepare.html">Setup</a></nav></header>
 <main id="main">
 
   <article>
@@ -50,21 +50,8 @@ sbx policy check network --sandbox studio-review studio.youtube.com:443</code></
         <p>Replace <code>studio-review</code> with the value of <code>--name</code> in your command. Replace the site with the exact hostname from the log and keep the port. Check that the host belongs to the service you chose before changing access. If a required host is missing, report its hostname to the kit maintainer. Keep raw logs private.</p>
       </div>
     </section>
-    <section>
-      <h2 id="clipboard">Clipboard sharing</h2>
-      <div>
-        <p>Docker Sandboxes 0.56 disables clipboard sharing by default. To check whether you can paste text into Chromium, run <code>sbx settings get clipboard.textPaste</code> on your computer. For the reverse direction, check <code>sbx settings get clipboard.textCopy</code>.</p>
-        <p><a href="https://docs.docker.com/ai/sandboxes/configuration/settings/">Clipboard settings</a> apply to all local sandboxes, including running ones. To paste text into Chromium, use <code>sbx settings set clipboard.textPaste true</code>. Set it back to <code>false</code> when you finish. Copying commands into your host terminal needs no sandbox clipboard access.</p>
-      </div>
-    </section>
-  <section id="display">
-  <h2>Missing <code>--display</code>?</h2>
-  <div><p>Check <code>sbx run --help</code>. If Display is missing and your sbx build supports it, you can opt in to experimental features on this computer. These settings apply across sbx.</p>
-  <pre><code>sbx settings set platform.allowExperimentalFeatures true
-sbx settings set feature.sandbox-display true
-sbx run --help</code></pre>
-  <p>If the flag still doesn’t appear, check your sbx version and administrator settings. The recipes need Display when you create the sandbox.</p></div>
-</section>
+<section id="display"><h2 id="clipboard">Display and clipboard</h2>
+<p>Check <a href="prepare.html#display">Display support</a> and choose <a href="prepare.html#clipboard">clipboard permissions</a> in the setup guide. These settings affect other local sandboxes too.</p></section>
 <section><h2>When you’re done</h2><div><p>Sign out in Chromium before you finish. Stopping a sandbox preserves its state, which can include your login session. To stop it, run <code>sbx stop NAME</code> on your computer. Replace <code>NAME</code> with the sandbox name from your command.</p><p>If you no longer need the sandbox, save your work before running <code>sbx rm NAME</code>. This permanently deletes the sandbox state. Files in shared host folders remain.</p></div></section></article>
 
-</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
+</main><footer class="wrap"><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>
