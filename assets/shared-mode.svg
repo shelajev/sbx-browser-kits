@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336">
+<defs>
+<radialGradient id="glow"><stop stop-color="#314443"/><stop offset="1" stop-color="#181a1d"/></radialGradient>
+<linearGradient id="panel" x2="0.8" y2="1"><stop stop-color="#425354"/><stop offset="1" stop-color="#202329"/></linearGradient>
+<linearGradient id="rise" x2="0" y2="1"><stop stop-color="#cefa50" stop-opacity=".5"/><stop offset="1" stop-color="#cefa50" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#ffffff" opacity=".14"/></pattern>
+<g id="pointer"><path d="M0 0L16 51 24 31 45 26Z" stroke="#15191b" stroke-width="3" stroke-linejoin="round"/></g>
+</defs>
+<rect width="800" height="336" rx="18" fill="url(#glow)"/><rect width="800" height="336" fill="url(#grid)"/>
+<g font-family="Arial,sans-serif" font-size="21" font-weight="bold">
+<g transform="translate(180 45)">
+<rect x="10" y="15" width="440" height="236" rx="16" fill="#050808" opacity=".4"/>
+<rect width="440" height="236" rx="16" fill="url(#panel)" stroke="#81908b"/>
+<g fill="#b0babb"><circle cx="22" cy="20" r="5"/><circle cx="39" cy="20" r="5"/><circle cx="56" cy="20" r="5"/></g>
+<rect x="84" y="11" width="230" height="18" rx="9" fill="#161d20"/><rect x="10" y="40" width="420" height="186" rx="9" fill="#111517"/>
+<path d="M34 79H405 M34 121H405 M34 163H405 M34 205H405" stroke="#333c40"/>
+<path d="M34 186 91 159 131 166 188 130 225 149 277 100 316 115 404 69V205H34Z" fill="url(#rise)"/>
+<path d="M34 186 91 159 131 166 188 130 225 149 277 100 316 115 404 69" stroke="#d2fc4c" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="277" cy="100" r="7" fill="#d2fc4c" stroke="#111517" stroke-width="3"/>
+<g transform="translate(145 176)"><use href="#pointer" fill="#d2fc4c"/><rect x="28" y="32" width="79" height="36" rx="12" fill="#d2fc4c"/><text x="48" y="57">You</text></g>
+</g>
+<g transform="translate(463 151)"><use href="#pointer" fill="#acc6ff"/><rect x="28" y="32" width="98" height="36" rx="12" fill="#acc6ff"/><text x="46" y="57">Agent</text></g>
+</g></svg>

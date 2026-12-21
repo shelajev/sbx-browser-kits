@@ -1,19 +1,16 @@
 kind: app
 title: DEV Community
-version: 0.1.0
-digest: sha256:ac6561bf96ddd7e7488d2fa72bcbcdecd520748dde8fe5aa8e7d6a989d0fa58c
+version: 0.1.1
+digest: sha256:e96af6ef1de6671b12b55913528373ccb2d4c84aa2ea158e1d939dad85763333
 access: dev.to, assets.dev.to and media2.dev.to on port 443.
 address: https://dev.to/enter
-task: Review a draft before you publish.
+task: Access DEV posts, drafts and media in sandbox Chromium.
 terms: dev.to github blog article writing feedback
-manual: Open a draft and paste a paragraph into the agent's chat in the terminal. Ask which step a new reader might miss.
-prompt: Review the draft I have open. What is the first step a new reader might miss? Suggest one change in chat. Leave the draft untouched.
 emailLabel: Email and password
 modes: [manual, shared, advanced]
 logins:
   github-signin: devto-github
   google-signin: devto-google
   email: devto-email
-intro: Open the draft you want to review.
 hint: The DEV kit lets the sandbox reach DEV and load its images. Choose your usual sign-in method. Selecting GitHub or Google adds access to that provider. Email needs neither.
 explicitAgent: true

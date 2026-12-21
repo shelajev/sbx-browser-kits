@@ -28,8 +28,7 @@ kind: app
 title: Example
 access: access to example.org on port 443.
 address: https://example.org/login
-task: Review a draft.
-manual: Paste a paragraph into the terminal and ask for feedback.
+task: Access the publication and its editor in sandbox Chromium.
 modes: [manual]
 logins:
   email: example-email
@@ -38,7 +37,9 @@ logins:
 
 Run `npm run pin -- example 1.0.0` with the actual name and version. Follow the same checks as a version update. Give each login a unique sandbox name. The `email` option needs only the app and Chromium, while every other key must match a provider file.
 
-The first login and the first browsing mode are the defaults. Every mode applies to every login in that file. List only combinations you tested. For shared browsing, add `shared` to the modes and supply a sample `prompt`. Set `explicitAgent: true` if the kit needs `automation=agent` to enable sharing. To offer a detachable window, append `advanced` after `shared`. For example, `modes: [manual, shared, advanced]` defaults to Manual. Advanced requires Shared and always passes `automation=advanced` immediately after Chromium. Keep manual-only apps at `modes: [manual]`. See [DEV Community](registry/devto.yaml) for an example.
+Describe what the app kit makes accessible in `task`. Keep workflows and prompts out of the kit and the setup instructions.
+
+The first login and the first browsing mode are the defaults. Every mode applies to every login in that file. List only combinations you tested. For shared browsing, add `shared` to the modes. Set `explicitAgent: true` if the kit needs `automation=agent` to enable sharing. To offer a detachable window, append `advanced` after `shared`. For example, `modes: [manual, shared, advanced]` defaults to Manual. Advanced requires Shared and always passes `automation=advanced` immediately after Chromium. Keep manual-only apps at `modes: [manual]`. See [DEV Community](registry/devto.yaml) for an example.
 
 The site links to `github.com/shelajev/example-sbx-kit` by default. Only repositories under `shelajev` are supported. If the default link is wrong, set `source` to the repository name ending in `-sbx-kit` and an optional `/tree/main/` subdirectory as in [Google Sign-in](registry/google-signin.yaml). Write the `access` field so it completes the sentence "Example kit adds ...".
 

@@ -1,0 +1,14 @@
+kind: app
+title: Substack
+access: substack.com, its publication subdomains, substackcdn.com and fonts.gstatic.com on port 443. Custom domains may need a separate rule.
+address: https://substack.com/sign-in
+task: Access Substack publications, comments and the writer dashboard in sandbox Chromium.
+terms: substack posts newsletters articles publications writing comments
+emailLabel: Email code or password
+modes: [shared, manual, advanced]
+logins:
+  email: substack-email
+hint: Preview. Sign-in hasn’t been tested in the sandbox yet. Enter your email code directly in sandbox Chromium.
+explicitAgent: true
+version: 0.1.0
+digest: sha256:3078d268c5b38b32145932e0a0cae27a1e6b31d016be5a7f0fd02575f7f4d0db

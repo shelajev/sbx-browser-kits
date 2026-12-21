@@ -11,6 +11,13 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   execFileSync(process.execPath,['tools/build.js']);
   const market = read('marketplace.html');
   const security = read('security.html');
+  const guide = read('automation.html');
+  assert.match(read('index.html'), /class="hero-links">\s*<a[^>]+href="marketplace.html"/);
+  for (const page of [market,security,read('index.html')]) assert(page.includes('href="automation.html"'));
+  const browser = kits.find(k=>k.kind==='browser');
+  assert.equal(guide.split('sbx-chromium-display:'+browser.version).length,4);
+  assert.match(guide,/automation=agent[\s\S]+sbx run shell[\s\S]+automation=off[\s\S]+automation=advanced/);
+  assert(!guide.includes('{{'));
   const entries = JSON.parse(read('catalog.json')).kits;
   assert.deepEqual(entries.map(k=>k.id).sort(),kits.map(k=>k.id).sort());
   for (const k of kits) {
@@ -24,7 +31,7 @@ test('site contains exactly the registered kits and all Codex quickstarts',()=>{
   }
   assert.equal(market.match(/<code>sbx run codex /g).length,commands.length);
   for (const [,id] of read('app.js').matchAll(/byId\('([^']+)'\)/g)) assert(market.includes('id="'+id+'"'),id);
-  for (const page of [market,security,read('index.html')]) {
+  for (const page of [market,security,read('index.html'),guide]) {
     for (const [,path] of page.matchAll(/(?:src|href)="([^"?#]+)/g))
       if (!path.includes(':')) assert(existsSync('_site/'+path),path);
   }

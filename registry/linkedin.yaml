@@ -1,12 +1,11 @@
 kind: app
 title: LinkedIn
-version: 0.1.0
-digest: sha256:4b879bd2ce86de3a72cea023df7de799736cb8d6f844b479073a03f3da45a1ad
+version: 0.1.1
+digest: sha256:3f0626bc1a338af0d153ccb74c97488364a38faab535e289b16c5d14be547f8b
 access: linkedin.com, www.linkedin.com and the static, media and dms hosts under licdn.com on port 443.
 address: https://www.linkedin.com/login
-task: Draft follow-ups from your notes.
+task: Access LinkedIn and its media in a dedicated Chromium profile.
 terms: linkedin linked in messages networking contacts followup draft introductions
-manual: Browse and send messages yourself. Give your agent a few notes in the terminal if you want help drafting a reply.
 emailLabel: Email and password
 modes: [manual]
 logins:

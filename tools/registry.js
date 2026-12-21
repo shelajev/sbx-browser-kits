@@ -9,7 +9,7 @@ const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const fields = {
   browser: [],
   provider: ['notice'],
-  app: ['address','manual','task','terms','logins','modes','prompt','intro','emailLabel','icon','hint','explicitAgent']
+  app: ['address','task','terms','logins','modes','emailLabel','icon','hint','explicitAgent']
 };
 export function parse(text) {
   assert(text.length <= 16384, 'Descriptor too large');
@@ -31,7 +31,7 @@ function validate(id,k,registry) {
   assert(slug.test(id) && id !== 'email' && id.length <= 48, 'Invalid kit ID');
   assert(Object.hasOwn(fields,k.kind) && typeof k.kind==='string','Invalid kind');
   const required = ['kind','title','access','version','digest'];
-  if (k.kind==='app') required.push('address','manual','task','logins','modes');
+  if (k.kind==='app') required.push('address','task','logins','modes');
   for (const key of required) assert(Object.hasOwn(k,key),'Missing '+key);
   for (const [key,value] of Object.entries(k)) {
     assert([...required,'source',...fields[k.kind]].includes(key),'Unknown field '+key);
@@ -49,8 +49,7 @@ function validate(id,k,registry) {
   assert(Array.isArray(k.modes) && k.modes.includes('manual') && new Set(k.modes).size===k.modes.length &&
     k.modes.every(m=>typeof m==='string' && Object.hasOwn(modes,m)), 'Invalid modes');
   assert(!k.modes.includes('advanced') || k.modes.includes('shared'),'Advanced requires shared browsing');
-  assert.equal(k.modes.includes('shared'),Boolean(k.prompt),'Shared browsing requires a prompt');
-  assert(!k.explicitAgent || k.prompt);
+  assert(!k.explicitAgent || k.modes.includes('shared'));
   assert(k.logins && typeof k.logins==='object' && !Array.isArray(k.logins) && Object.keys(k.logins).length,'Missing sign-ins');
   for (const [login,name] of Object.entries(k.logins)) {
     assert(login==='email' || registry[login]?.kind==='provider','Unknown provider '+login);
@@ -78,8 +77,7 @@ function recipe(browser,app,provider,base,agent,mode) {
       'Browser tools are off. You browse with a separate profile. The agent still has shell access to files in the sandbox, including that profile.'
     : 'Your agent can read and act in these tabs with your account permissions. ' +
       (advanced ? 'Chromium starts hidden. Your agent can keep working when you close the outer window.' : 'You can use the same window yourself.');
-  const next = manual ? app.manual : (app.intro ? app.intro+' ' : '')+'In your terminal, try asking '+agents[agent]+' this question.';
-  return {name,register,show,manual,permission:permission+(provider?.notice?' '+provider.notice:''),next,
+  return {name,register,show,manual,permission:permission+(provider?.notice?' '+provider.notice:''),
     command:lines.join(' '+String.fromCharCode(92)+'\n')};
 }
 

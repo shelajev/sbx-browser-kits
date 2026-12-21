@@ -58,9 +58,6 @@ function update() {
   byId('show-browser').hidden = !current.show;
   byId('show-command').textContent = current.show;
   byId('open-app').textContent = app.address;
-  byId('next').textContent = current.next;
-  byId('prompt').hidden = current.manual;
-  byId('prompt').textContent = current.manual ? '' : app.prompt;
   byId('resume').textContent = 'sbx run --name ' + current.name;
   byId('source').href = app.source;
 }

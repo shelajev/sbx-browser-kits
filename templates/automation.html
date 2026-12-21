@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who controls the browser? · sbx Browser Kits</title>
+<meta name="description" content="Share Chromium with an agent, use a shell without an agent, or hide the window while your agent works.">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="site.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">sbx Browser Kits</a>
+<nav aria-label="Main"><a href="marketplace.html">Find a kit</a><a href="index.html#story">How it works</a><a href="security.html">Security</a><a href="https://github.com/shelajev/sbx-browser-kits">GitHub ↗</a></nav></header>
+<main id="main">
+<article class="modes">
+<small>Chromium · A field guide</small>
+<h1>Who controls<br>the browser?</h1>
+<p class="lede">I want to see the browser when I sign in. I want to see it again when something looks odd. In between, I’d like my screen back.</p>
+<p>The Chromium kit gives you two choices. Who gets to drive the browser? And does its window need to stay on your desktop?</p>
+<div class="jump"><a href="#shared">01 Shared</a><a href="#off">02 Off</a><a href="#advanced">03 Advanced</a></div>
+<section id="shared">
+<small>01 / automation=agent</small>
+<h2>Share a window</h2>
+<p>Imagine you’ve spent five minutes finding the right page, picking a date range and filtering a table. Now you want your agent to look at the same rows. Where do you start?</p>
+<p>In Shared mode you can just say, “Look at the table I have open.” You and the agent are looking at the same tab, filters and all.</p>
+<figure><img src="assets/shared-mode.svg" alt="A person and an agent point to the same chart in a single Chromium window." width="800" height="336"><figcaption>One sandbox profile, one set of tabs. Your everyday browser stays separate.</figcaption></figure>
+<p>Shared is the Chromium kit’s default. Its command-line name is <code>agent</code>. Chrome DevTools MCP gives the agent browser tools, including the ability to click and type with your signed-in permissions. Handle sign-in yourself and give the agent a turn once you’re ready.</p>
+<p>To try these examples, use <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a> with Display support. Start in an empty directory, as SBX can mount the current folder. Pick a fresh name for each mode. Shared and Advanced use Codex here.</p>
+<pre><code>sbx run codex --name shared-browser --display \
+  --kit docker.io/olegselajev241/sbx-chromium-display:{{browserVersion}} \
+  --kit-arg automation=agent</code></pre>
+<p>These commands set up Chromium. For access to a particular site, choose an app and sign-in method in the <a href="marketplace.html">marketplace</a>. The browser kit alone adds no sites to the network policy.</p>
+<p>Keep the Shared window open while you work. Closing it can end the browser session.</p>
+</section>
+<section id="off">
+<small>02 / automation=off</small>
+<h2>Keep the mouse to yourself</h2>
+<p>Sometimes all I want is a browser with a fresh profile and a terminal next to it. For that I use <strong>Manual browsing</strong> in the marketplace, or <code>automation=off</code> on the command line.</p>
+<figure><img src="assets/manual-mode.svg" alt="Chromium beside a shell prompt. Only the person has browser controls." width="800" height="336"><figcaption>A shell sandbox runs Chromium without an AI agent.</figcaption></figure>
+<pre><code>sbx run shell --name my-browser --display \
+  --kit docker.io/olegselajev241/sbx-chromium-display:{{browserVersion}} \
+  --kit-arg automation=off</code></pre>
+<p>You can also use <code>off</code> with Codex or another agent. The kit skips browser tool registration and starts Chromium without a remote debugging port. An agent in the same sandbox still has shell access to files, including the browser profile.</p>
+<p>With Display on macOS, the window opens immediately. You can dismiss it and bring it back with <code>sbx exec my-browser sbx-chrome show</code> from your computer. The trick that makes this work is also what makes the third mode possible.</p>
+</section>
+<section id="advanced">
+<small>03 / automation=advanced</small>
+<h2>Give the agent its own screen</h2>
+<p>Gergely Orosz, author of <em>The Pragmatic Engineer</em>, <a href="https://x.com/GergelyOrosz/status/2097233610348663056">described the interruption</a> that comes with running agents locally. You’re trying to get work done and suddenly a browser or another app opens over your work. He wanted those tasks running somewhere else, like a VM or the cloud.</p>
+<p>The browser was already running inside our sandbox. The last piece was giving it a display of its own.</p>
+<p>In Advanced mode Chromium starts hidden on a private Wayland display inside the sandbox. We built a <a href="https://github.com/shelajev/chromium-display-sbx-kit/tree/v2.2.5/bridge/src">small bridge in Rust</a> that can show that display in a window on your Mac and send your keyboard and mouse input back. Chrome DevTools MCP talks directly to Chromium inside the sandbox. It keeps working when the bridge drops the desktop window.</p>
+<figure class="demo">
+<div class="scene">
+<div class="desk"><span>On your Mac</span>
+<div class="sample"><div class="bar"><button type="button" class="red" disabled aria-label="Close the outer Mac window in this illustration">×</button><i></i><i></i>Chromium</div>
+<div class="paper"><b>My open tab</b><div class="spark"></div></div></div>
+<button type="button" class="restore" hidden>Show window ↑</button></div>
+<div class="guest"><span>Inside SBX</span><div class="paper"><b>My open tab</b><div class="spark"></div></div><strong>● Chromium running</strong></div>
+</div>
+<figcaption aria-live="polite">The outer window shows a tab running inside the sandbox.</figcaption>
+</figure>
+<p>Here’s how to try it for real. Start the sandbox, then ask your agent to “Show the browser and wait while I sign in.”</p>
+<pre><code>sbx run codex --name quiet-browser --display \
+  --kit docker.io/olegselajev241/sbx-chromium-display:{{browserVersion}} \
+  --kit-arg automation=advanced</code></pre>
+<p>Once you’re signed in, say <strong>“Hide the browser and keep working on the task.”</strong> Or press the <strong>red close button on the outer Mac window</strong>. Either way, your tabs stay open. The × on an individual Chromium tab still closes that tab.</p>
+<p>You can also control the window from a second terminal on your computer. Run these commands individually.</p>
+<pre><code>sbx exec quiet-browser sbx-chrome show
+sbx exec quiet-browser sbx-chrome hide
+sbx exec quiet-browser sbx-chrome display-status</code></pre>
+<p>The status reads <code>attached</code> or <code>hidden</code>. Showing the window brings you back to the same session, including any changes the agent made while it was hidden. To end the live session, stop the sandbox with <code>sbx stop quiet-browser</code>.</p>
+<p>The detachable display is experimental and tested on macOS. It shows one window at a time, switching to a sign-in popup when one opens. See the <a href="security.html#access">access and security notes</a> before sharing a signed-in session.</p>
+<a class="action" href="marketplace.html">Browse the marketplace <span aria-hidden="true">→</span></a>
+</section></article>
+<script src="modes.js"></script>
+</main><footer class="wrap"><a href="index.html">sbx Browser Kits ↑</a><a href="https://github.com/shelajev/chromium-display-sbx-kit">Chromium kit ↗</a><a href="security.html">Security</a><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes ↗</a></footer></body></html>

@@ -1,13 +1,11 @@
 kind: app
 title: YouTube Studio
-version: 0.2.2
-digest: sha256:dec974a272bd3338b6537feb5b9d9863e32dfd92283f052ac95f25d64c088f6c
+version: 0.2.3
+digest: sha256:091fad8beefb393e9f6bed20b068559a3d127ffd209fe3282178c0a949bdaade
 access: YouTube pages, account redirects, images and fonts. You can review analytics even if playback fails because the kit leaves out rotating video stream hosts.
 address: https://studio.youtube.com/
-task: Compare video views and watch time.
+task: Access YouTube Studio, channel content and analytics in sandbox Chromium.
 terms: videos analytics views channel subscribers creator performance youtube studio
-manual: Open Analytics, then give your agent a few numbers to compare. You control what you share.
-prompt: Which five published videos got the most views in the last 90 days? Show the date range, views and watch hours. Leave the channel unchanged.
 modes: [shared, manual, advanced]
 logins:
   google-signin: studio-review
