@@ -62,7 +62,14 @@ async function notify(added,counts) {
     headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},
     body:JSON.stringify({from:ACTIVITY_FROM,to:[ACTIVITY_TO],subject:(test?'[Test] ':'')+'SBX Browser Kits — '+added.length+' new issues or PRs',text})
   });
-  if(!result.ok) throw Error('Email delivery request failed: '+result.status);
+  if(!result.ok) {
+    const error = await result.json().catch(()=>({}));
+    const code = /^[a-z_]{1,60}$/.test(error?.name || '') ? error.name : 'unknown';
+    const reason = /domain.*not verified/i.test(error?.message) ? 'sender domain unverified'
+      : /api key.*invalid/i.test(error?.message) ? 'invalid API key'
+      : /restricted|permission/i.test(error?.message) ? 'restricted access' : 'check provider settings';
+    throw Error('Email delivery request failed: '+result.status+' '+code+' '+reason);
+  }
   console.log('Resend accepted the digest');
 }
 
