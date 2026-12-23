@@ -1,0 +1,97 @@
+{
+  "counts": [
+    {
+      "repo": "advocu-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "bluesky-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "chromium-display-sbx-kit",
+      "issues": 0,
+      "prs": 1
+    },
+    {
+      "repo": "devto-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "docker-forums-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "docker-signin-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "github-signin-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "hackernews-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "linkedin-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "microsoft-signin-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "pypi-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "reddit-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "sbx-browser-kits",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "sessionize-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "substack-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "teams-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    },
+    {
+      "repo": "x-social-sbx-kit",
+      "issues": 0,
+      "prs": 0
+    }
+  ],
+  "ids": [
+    "chromium-display-sbx-kit#1",
+    "chromium-display-sbx-kit#2",
+    "chromium-display-sbx-kit#3",
+    "sbx-browser-kits#1",
+    "sbx-browser-kits#2",
+    "sbx-browser-kits#3"
+  ]
+}

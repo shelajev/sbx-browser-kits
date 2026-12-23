@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>SBX Browser Kits issues and pull requests</title>
+<id>https://github.com/shelajev/sbx-browser-kits/activity</id><link href="https://github.com/shelajev/sbx-browser-kits"/>
+<author><name>SBX Browser Kits</name></author>
+<updated>2026-12-19T11:12:51Z</updated>
+<entry><id>https://github.com/shelajev/sbx-browser-kits/pull/3</id><link href="https://github.com/shelajev/sbx-browser-kits/pull/3"/>
+<title>PR sbx-browser-kits#3 — Order browser modes from Manual to Shared to Advanced</title><updated>2026-12-19T11:12:51Z</updated></entry>
+<entry><id>https://github.com/shelajev/sbx-browser-kits/pull/2</id><link href="https://github.com/shelajev/sbx-browser-kits/pull/2"/>
+<title>PR sbx-browser-kits#2 — Offer Advanced browsing for DEV, Sessionize and YouTube Studio</title><updated>2026-12-19T11:06:31Z</updated></entry>
+<entry><id>https://github.com/shelajev/sbx-browser-kits/pull/1</id><link href="https://github.com/shelajev/sbx-browser-kits/pull/1"/>
+<title>PR sbx-browser-kits#1 — Build the kit marketplace from a YAML registry</title><updated>2026-12-19T10:48:07Z</updated></entry>
+<entry><id>https://github.com/shelajev/chromium-display-sbx-kit/pull/3</id><link href="https://github.com/shelajev/chromium-display-sbx-kit/pull/3"/>
+<title>PR chromium-display-sbx-kit#3 — chore(deps): Bump actions/setup-go from 7.0.0 to 7.1.0 in the github-actions group</title><updated>2026-11-26T15:55:36Z</updated></entry>
+<entry><id>https://github.com/shelajev/chromium-display-sbx-kit/pull/2</id><link href="https://github.com/shelajev/chromium-display-sbx-kit/pull/2"/>
+<title>PR chromium-display-sbx-kit#2 — fix(browser): restore current Chromium and reliable display handoff</title><updated>2026-11-13T15:22:36Z</updated></entry>
+<entry><id>https://github.com/shelajev/chromium-display-sbx-kit/pull/1</id><link href="https://github.com/shelajev/chromium-display-sbx-kit/pull/1"/>
+<title>PR chromium-display-sbx-kit#1 — chore(deps): Bump the github-actions group with 4 updates</title><updated>2026-11-12T09:26:15Z</updated></entry>
+</feed>
