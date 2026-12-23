@@ -1,6 +1,5 @@
 name: Kit marketplace
 on:
-  pull_request:
   push:
     branches: [main]
   schedule:

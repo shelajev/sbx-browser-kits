@@ -53,4 +53,4 @@ Copy [GitHub Sign-in](registry/github-signin.yaml) to a new file. Replace the ti
 
 Compare the network note with the kit policy. Check the source link and any warning about account access. The build checks that each public tag still matches its recorded digest. The generated commands use numbered tags, so a later change on Docker Hub can still affect what people install. Investigate a mismatch before accepting a new digest.
 
-Pull requests run the checks without deployment permissions. After the one-time [Pages setup](README.md#first-deployment), merging to main publishes the static site when the checks pass. A daily check reports tag changes in GitHub Actions. If Hub is unavailable, retry the failed job. To roll back a listing, revert its registry change and run the checks again.
+Pull requests do not start workflows. Run the checks locally before merging. After the one-time [Pages setup](README.md#first-deployment), merging to main publishes the static site when the checks pass. A daily check reports tag changes in GitHub Actions. If Hub is unavailable, retry the failed job. To roll back a listing, revert its registry change and run the checks again.

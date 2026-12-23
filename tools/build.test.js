@@ -76,6 +76,6 @@ test('the Pages job deploys only a successful main build',()=>{
   assert.equal(deploy.needs,'build');
   assert.equal(build.steps.at(-1).if,deploy.if);
   assert.match(deploy.if,/refs\/heads\/main/);
-  assert(!workflow.on.pull_request_target && !build.permissions);
+  assert(!Object.hasOwn(workflow.on,"pull_request") && !Object.hasOwn(workflow.on,"pull_request_target") && !build.permissions);
   assert.deepEqual(workflow.permissions,{contents:'read'});
 });
