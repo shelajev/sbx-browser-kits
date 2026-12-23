@@ -49,18 +49,21 @@ ${items.slice(0,100).map(i=>`<entry><id>${i.link}</id><link href="${i.link}"/>
 
 async function notify(added,counts) {
   const {RESEND_API_KEY,ACTIVITY_FROM,ACTIVITY_TO} = process.env;
-  if(![RESEND_API_KEY,ACTIVITY_FROM,ACTIVITY_TO].some(Boolean)) return;
+  const test = process.env.TEST_EMAIL==='true';
+  if(!test && ![RESEND_API_KEY,ACTIVITY_FROM,ACTIVITY_TO].some(Boolean)) return;
   if(!RESEND_API_KEY || !ACTIVITY_FROM || !ACTIVITY_TO) throw Error('Incomplete activity mail settings');
-  if(!added.length) return;
+  if(!test && !added.length) return;
   const text = added.map(i=>i.kind+' '+i.id+'  '+i.title.replace(/\s+/g,' ')+'\n'+i.link).join('\n\n')
     +'\n\nOpen now\n'+counts.map(c=>c.repo+'  '+c.issues+' issues, '+c.prs+' PRs').join('\n');
-  const key = createHash('sha256').update(added.map(i=>i.id).sort().join(',')).digest('hex');
+  const key = test ? 'test-'+process.env.GITHUB_RUN_ID :
+    createHash('sha256').update(added.map(i=>i.id).sort().join(',')).digest('hex');
   const result = await fetch('https://api.resend.com/emails',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),
     headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},
-    body:JSON.stringify({from:ACTIVITY_FROM,to:[ACTIVITY_TO],subject:'SBX Browser Kits — '+added.length+' new issues or PRs',text})
+    body:JSON.stringify({from:ACTIVITY_FROM,to:[ACTIVITY_TO],subject:(test?'[Test] ':'')+'SBX Browser Kits — '+added.length+' new issues or PRs',text})
   });
   if(!result.ok) throw Error('Email delivery request failed: '+result.status);
+  console.log('Resend accepted the digest');
 }
 
 async function main() {

@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '37 6 * * *'
   workflow_dispatch:
+    inputs:
+      test_email:
+        description: Send a test digest without advancing the activity snapshot
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: browser-kit-activity
@@ -37,8 +42,10 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ACTIVITY_FROM: ${{ secrets.ACTIVITY_FROM }}
           ACTIVITY_TO: ${{ secrets.ACTIVITY_TO }}
+          TEST_EMAIL: ${{ github.event_name == 'workflow_dispatch' && inputs.test_email }}
         run: node tools/activity.js
       - name: Publish feed and snapshot
+        if: ${{ !inputs.test_email }}
         working-directory: activity
         env:
           GH_TOKEN: ${{ github.token }}
