@@ -47,7 +47,7 @@ ${items.slice(0,100).map(i=>`<entry><id>${i.link}</id><link href="${i.link}"/>
 </feed>\n`;
 }
 
-async function notify(added,counts) {
+async function notify(added,counts,attempt=0) {
   const {RESEND_API_KEY,ACTIVITY_FROM,ACTIVITY_TO} = process.env;
   const test = process.env.TEST_EMAIL==='true';
   if(!test && ![RESEND_API_KEY,ACTIVITY_FROM,ACTIVITY_TO].some(Boolean)) return;
@@ -68,6 +68,11 @@ async function notify(added,counts) {
     const reason = /domain.*not verified/i.test(error?.message) ? 'sender domain unverified'
       : /api key.*invalid/i.test(error?.message) ? 'invalid API key'
       : /restricted|permission/i.test(error?.message) ? 'restricted access' : 'check provider settings';
+    if(test && reason==='sender domain unverified' && attempt<6) {
+      console.log('Waiting one minute for sender domain verification');
+      await new Promise(resolve=>setTimeout(resolve,60000));
+      return notify(added,counts,attempt+1);
+    }
     throw Error('Email delivery request failed: '+result.status+' '+code+' '+reason);
   }
   console.log('Resend accepted the digest');
