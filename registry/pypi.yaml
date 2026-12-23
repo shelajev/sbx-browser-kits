@@ -1,0 +1,13 @@
+kind: app
+title: PyPI
+version: 0.1.0
+digest: sha256:951eb6c1914a6dd84f248036054657efd8eb9130b3f8594a95a4235647b51d8a
+access: pypi.org on port 443.
+address: https://pypi.org/account/login/
+task: Access Python project metadata and release history in sandbox Chromium.
+terms: python packages releases
+emailLabel: PyPI username and password
+modes: [manual]
+logins:
+  email: pypi-native
+hint: Experimental. Use the site's own sign-in method. Account verification and sign-in are still being tested.

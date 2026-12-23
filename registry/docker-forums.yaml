@@ -1,0 +1,14 @@
+kind: app
+title: Docker Community Forums
+version: 0.1.0
+digest: sha256:b0e0f91a018dd43c23af4b15c42ddf28ab8c92872e4504a6ba732154fc4a9441
+access: forums.docker.com, global.discourse-cdn.com, sea3.discourse-cdn.com, avatars.discourse-cdn.com on port 443.
+address: https://forums.docker.com/latest
+task: Access Docker Community Forums topics and replies in sandbox Chromium.
+terms: discourse support questions
+emailLabel: Public browsing
+modes: [manual]
+logins:
+  docker-signin: forums-docker-id
+  email: docker-forums-native
+hint: Experimental. Choose Docker for Docker ID sign-in. Public browsing skips the sign-in kit. Account verification and sign-in are still being tested.

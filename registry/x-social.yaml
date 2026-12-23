@@ -1,0 +1,13 @@
+kind: app
+title: X
+version: 0.1.0
+digest: sha256:ace1649f99502df89a33cfdd2ec45c1ff3de1ed6926f661776588836f1b40d56
+access: x.com, api.x.com, abs.twimg.com, pbs.twimg.com, video.twimg.com on port 443.
+address: https://x.com/i/flow/login
+task: Access X posts, searches and replies in sandbox Chromium.
+terms: twitter social posts
+emailLabel: X account
+modes: [manual]
+logins:
+  email: x-social-native
+hint: Experimental. Use the site's own sign-in method. Account verification and sign-in are still being tested.

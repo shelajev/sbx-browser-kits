@@ -1,0 +1,13 @@
+kind: app
+title: Bluesky
+version: 0.1.0
+digest: sha256:0db364bd161c69390aa66952e4363aa804f84439b924c1b0b4ac24c34ebcbb9e
+access: bsky.app, web-cdn.bsky.app, cdn.bsky.app, public.api.bsky.app, api.bsky.app, bsky.social, plc.directory, app-config.workers.bsky.app, video.bsky.app on port 443.
+address: https://bsky.app/
+task: Access Bluesky feeds and public threads in sandbox Chromium.
+terms: bsky social posts
+emailLabel: Bluesky account
+modes: [manual]
+logins:
+  email: bluesky-native
+hint: Experimental. Use the site's own sign-in method. Account verification and sign-in are still being tested.

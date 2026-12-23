@@ -1,0 +1,6 @@
+kind: provider
+title: Docker
+version: 0.1.0
+digest: sha256:cf1f9e9f7ba73460713fa23059f3385f1e5a914ddcfbeded949d4f65f8cc2328
+access: login.docker.com, cdn.auth0.com, www.docker.com, fonts.googleapis.com, fonts.gstatic.com on port 443.
+notice: This kit adds Docker ID sign-in and shared asset hosts. Third-party sign-in and enterprise SSO may need additional access.

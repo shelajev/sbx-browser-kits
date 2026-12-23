@@ -1,0 +1,13 @@
+kind: app
+title: Hacker News
+version: 0.1.0
+digest: sha256:a2f2e42bb30e55e112bd3abcc41c4d6274751835201ae80e34538a3d3c1c62ce
+access: news.ycombinator.com, hn.algolia.com on port 443.
+address: https://news.ycombinator.com/login
+task: Access Hacker News discussions and Algolia search in sandbox Chromium.
+terms: hn ycombinator show hn
+emailLabel: Username and password
+modes: [manual]
+logins:
+  email: hackernews-native
+hint: Experimental. Use the site's own sign-in method. Account verification and sign-in are still being tested.
