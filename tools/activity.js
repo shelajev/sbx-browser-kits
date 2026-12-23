@@ -64,19 +64,32 @@ async function notify(added,counts) {
 }
 
 async function main() {
-  const repos = repositories(compile(readRegistry()).kits);
+  const sources = repositories(compile(readRegistry()).kits);
+  const repos = [], skipped = [];
   const items = [];
-  for(const repo of repos) items.push(...await collect(repo,async url=>{
-    const headers = process.env.GH_TOKEN ? {Authorization:'Bearer '+process.env.GH_TOKEN} : {};
+  const headers = process.env.GH_TOKEN ? {Authorization:'Bearer '+process.env.GH_TOKEN} : {};
+  for(const repo of sources) {
+    const meta = await fetch('https://api.github.com/repos/shelajev/'+repo,
+      {headers,redirect:'error',signal:AbortSignal.timeout(20000)});
+    if(meta.status===404 || (meta.ok && (await meta.json()).private!==false)) {
+      skipped.push(repo);
+      continue;
+    }
+    if(!meta.ok) throw Error(repo+' HTTP '+meta.status);
+    repos.push(repo);
+    items.push(...await collect(repo,async url=>{
     const res = await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(20000)});
     if(!res.ok) throw Error(repo+' HTTP '+res.status);
     return res.json();
-  }));
+    }));
+  }
+  if(!repos.length) throw Error('No public sources available');
   items.sort((a,b)=>b.created.localeCompare(a.created)||a.id.localeCompare(b.id));
   const file = 'activity/state.json';
   const previous = existsSync(file) ? JSON.parse(readFileSync(file,'utf8')) : null;
   const {added,counts,ids} = summarize(repos,items,previous,Date.now());
   const summary = ['## Browser kit activity','',added.length+' new items across '+repos.length+' repositories','',
+    ...skipped.map(repo=>'Private or unavailable source excluded: '+repo),
     ...added.map(i=>`- [${i.kind} ${i.id}](${i.link})`),'','Repository | Open issues | Open PRs','---|---:|---:',
     ...counts.map(c=>`${c.repo} | ${c.issues} | ${c.prs}`)].join('\n')+'\n';
   console.log(summary);
