@@ -1,0 +1,89 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {compile,readRegistry} from './registry.js';
+
+export function repositories(kits) {
+  return [...new Set(['sbx-browser-kits', ...kits.map(k=>new URL(k.source).pathname.split('/')[2])])].sort();
+}
+
+export async function collect(repo, get) {
+  const items = new Map();
+  for(let page=1; ;page++) {
+    const rows = await get(`https://api.github.com/repos/shelajev/${repo}/issues?state=all&sort=created&direction=desc&per_page=100&page=${page}`);
+    if(!Array.isArray(rows)) throw Error('Invalid issues response for '+repo);
+    for(const row of rows) {
+      const kind = row.pull_request ? 'PR' : 'issue';
+      const id = repo+'#'+row.number;
+      const link = 'https://github.com/shelajev/'+repo+(row.pull_request?'/pull/':'/issues/')+row.number;
+      items.set(id,{repo,id,kind,link,title:row.title,created:row.created_at,open:row.state==='open'});
+    }
+    if(rows.length<100) return [...items.values()];
+  }
+}
+
+export function summarize(repos,items,previous,now) {
+  const known = new Set(previous?.ids);
+  const added = items.filter(i=>previous ? !known.has(i.id) : Date.parse(i.created)>=now-86400000);
+  const counts = repos.map(repo=>{
+    const open = items.filter(i=>i.repo===repo && i.open);
+    const prs = open.filter(i=>i.kind==='PR').length;
+    return {repo,issues:open.length-prs,prs};
+  });
+  return {added,counts,ids:items.map(i=>i.id).sort()};
+}
+
+const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+const home = 'https://github.com/shelajev/sbx-browser-kits';
+export function atom(items) {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>SBX Browser Kits issues and pull requests</title>
+<id>${home}/activity</id><link href="${home}"/>
+<author><name>SBX Browser Kits</name></author>
+<updated>${items[0]?.created || '1970-01-01T00:00:00Z'}</updated>
+${items.slice(0,100).map(i=>`<entry><id>${i.link}</id><link href="${i.link}"/>
+<title>${escape(i.kind+' '+i.id+' — '+i.title)}</title><updated>${i.created}</updated></entry>`).join('\n')}
+</feed>\n`;
+}
+
+async function notify(added,counts) {
+  const {RESEND_API_KEY,ACTIVITY_FROM,ACTIVITY_TO} = process.env;
+  if(![RESEND_API_KEY,ACTIVITY_FROM,ACTIVITY_TO].some(Boolean)) return;
+  if(!RESEND_API_KEY || !ACTIVITY_FROM || !ACTIVITY_TO) throw Error('Incomplete activity mail settings');
+  if(!added.length) return;
+  const text = added.map(i=>i.kind+' '+i.id+'  '+i.title.replace(/\s+/g,' ')+'\n'+i.link).join('\n\n')
+    +'\n\nOpen now\n'+counts.map(c=>c.repo+'  '+c.issues+' issues, '+c.prs+' PRs').join('\n');
+  const key = createHash('sha256').update(added.map(i=>i.id).sort().join(',')).digest('hex');
+  const result = await fetch('https://api.resend.com/emails',{
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),
+    headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},
+    body:JSON.stringify({from:ACTIVITY_FROM,to:[ACTIVITY_TO],subject:'SBX Browser Kits — '+added.length+' new issues or PRs',text})
+  });
+  if(!result.ok) throw Error('Email delivery request failed: '+result.status);
+}
+
+async function main() {
+  const repos = repositories(compile(readRegistry()).kits);
+  const items = [];
+  for(const repo of repos) items.push(...await collect(repo,async url=>{
+    const headers = process.env.GH_TOKEN ? {Authorization:'Bearer '+process.env.GH_TOKEN} : {};
+    const res = await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(20000)});
+    if(!res.ok) throw Error(repo+' HTTP '+res.status);
+    return res.json();
+  }));
+  items.sort((a,b)=>b.created.localeCompare(a.created)||a.id.localeCompare(b.id));
+  const file = 'activity/state.json';
+  const previous = existsSync(file) ? JSON.parse(readFileSync(file,'utf8')) : null;
+  const {added,counts,ids} = summarize(repos,items,previous,Date.now());
+  const summary = ['## Browser kit activity','',added.length+' new items across '+repos.length+' repositories','',
+    ...added.map(i=>`- [${i.kind} ${i.id}](${i.link})`),'','Repository | Open issues | Open PRs','---|---:|---:',
+    ...counts.map(c=>`${c.repo} | ${c.issues} | ${c.prs}`)].join('\n')+'\n';
+  console.log(summary);
+  if(process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
+  await notify(added,counts);
+  writeFileSync(file,JSON.stringify({counts,ids},null,2)+'\n');
+  writeFileSync('activity/feed.atom',atom(items));
+}
+
+if(import.meta.main) await main();

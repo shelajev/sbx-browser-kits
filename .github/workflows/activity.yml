@@ -1,0 +1,49 @@
+name: Browser kit activity
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: browser-kit-activity
+jobs:
+  digest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit
+      - name: Load last successful snapshot
+        run: |
+          git init -b activity activity
+          cd activity
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          refs=$(git ls-remote origin refs/heads/activity)
+          if [ -n "$refs" ]; then
+            git fetch --depth=1 origin refs/heads/activity
+            git reset --mixed FETCH_HEAD
+            git show HEAD:state.json > state.json
+          fi
+      - name: Count, compare and deliver
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ACTIVITY_FROM: ${{ secrets.ACTIVITY_FROM }}
+          ACTIVITY_TO: ${{ secrets.ACTIVITY_TO }}
+        run: node tools/activity.js
+      - name: Publish feed and snapshot
+        working-directory: activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add state.json feed.atom
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh browser kit activity'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/activity
